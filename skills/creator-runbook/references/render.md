@@ -12,6 +12,7 @@ Draw it in code, then encode it with FFmpeg. The creator does not open an editor
 - Words come from a font file named in the consistency document. A word that moves travels with the object it names. A still title is set in the same frame or composited with FFmpeg. The default font is not used.
 - A move eases in and out. A straight lerp is not a move. When nothing changes, hold the frame. The file stays at the master frame rate. Do not stretch or compress the voice to fill a hold.
 - Draw one contact frame first. Open it. Fix the first concrete failure. Then write the shot.
+- For a time-dependent action, inspect three frames together at the size the audience will see: approach, decisive instant, aftermath. In a near miss, the doorway must close while the plane's nose is still outside. If the nose already overlaps the open gap, an audience can reasonably read it as a successful entry. Shift the staging or timing and replay those frames on mute. Enlarge or reframe the subject if its silhouette disappears at phone size.
 - A smear of a few frames is enough blur. Do not start a path tracer, and do not install a 3D application to get one.
 
 Supplied footage is used as itself. A scene file for another program is not a reason to install that program. If the creator already handed you a finished picture, grade it and cut it.
