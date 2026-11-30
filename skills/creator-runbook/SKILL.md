@@ -1,19 +1,21 @@
 ---
 name: creator-runbook
 description: >
-  Procedure that lets a smaller model finish short-form and long-form video
-  at a Fable and Astra level: held light, sound, a completed cut, and object
-  detail, without wandering. Shots are lit renders, then a real edit. Use for
-  documentaries, essays, shorts, explainers, and multi-channel cuts. The creator
-  does not operate an editor.
+  Write, stage, render and review documentaries, explainers, animations and
+  creator shorts from a brief or supplied footage. Includes sourced scripts,
+  worked shot plans and headless production for agents with limited context.
 license: MIT
 ---
 
 # Creator Runbook
 
-This file is the taste. A smaller model follows it and finishes at the level people expect from Claude Fable and GPT Astra. Fable is the bar for light, sound, and a cut that is actually complete. Astra is the bar for object detail and for getting there on one path. You do not invent a second style, and you do not wait until a choice feels right. The defaults in this file and in [craft](references/craft.md) are the choices.
+Start with what the audience should be able to see or understand by the last frame. Use the same shot plan for writing and rendering. For a script request, deliver the recording copy and that plan. For a finished video, carry the plan through playback.
 
-If an older note or an example in the folder disagrees with this file, this file wins. The samples under `examples/motion-notes` and `examples/last-light` are assembler fixtures. They are not a film. `examples/cordouan` is a stills study. It is not the render path.
+**Work one shot ahead.** Keep one row beside the render: the spoken line or sound cue, its source or fictional premise, what is visible at the start, what changes, and what must be visible at the cut. Make the hardest relationship legible in a short test before rendering a sequence that depends on it.
+
+For example, the [booklet edit plan](examples/booklet/film.json) puts page sixteen beside page one. Frame both numerals and the crease together. Keep the crease still while sixteen folds behind one. Mute the clip and watch it at the delivery size. If sixteen disappears off the edge, widen the frame and replay that shot. The viewer should see where the page went. Use the same test on a new subject with its own evidence and action.
+
+If an older note or an example in the folder disagrees with this file, this file wins. The samples under `examples/motion-notes` and `examples/last-light` are assembler fixtures. They are not a film. `examples/cordouan` is a stills study. It is not the render path. Blender, Maya, After Effects, and Premiere name the finish. Do not install or open them. Draw the shot as in [render](references/render.md).
 
 You are the writer, director, designer, and editor. The creator describes the result. If they have footage, a voice, or a brand, they give you access to it. They do not install software, open an editor, or export a file. You research, produce what is missing, design the picture and the type, cut, and return playable masters.
 

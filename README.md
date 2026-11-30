@@ -2,9 +2,13 @@
 
 **Describe the film. Get the masters back.**
 
-Creator Runbook is the procedure a smaller model follows to finish at a Fable and Astra level. What that level means is in [the skill](skills/creator-runbook/SKILL.md). You write the brief. If you have footage, you give access to it. You do not open an editor. When a shot has no asset, the agent researches it, produces the picture and the type, and cuts the film. Recurring people, places, and palettes get one consistency document before the second shot.
+Give your coding agent a brief and any footage you want it to use. Creator Runbook takes it from a sourced script to a playable film. A smaller model can work one shot at a time: pair a line with a visible change, render the difficult moment, and check whether a viewer can follow it on mute. The [worked booklet edit](skills/creator-runbook/examples/booklet/film.json) shows that handoff from sentence to screen.
 
 The finish is a designed frame: real typography, a grade, and a join that means something. Shorts and long-form documentaries. YouTube, Instagram, TikTok, Bilibili, Douyin, Xiaohongshu, and the other players in [the platform list](skills/creator-runbook/references/platforms.md).
+
+## A seven-word brief
+
+“A paper plane misses the last train.” Watch the door light disappear, then follow the wing onto the last carriage. [Play the 15-second animation](examples/last-train/film.mp4) · [See the four shots and their source](examples/last-train/README.md).
 
 ## A finished pair
 
@@ -49,7 +53,7 @@ Creator Runbook includes Filmcraft’s writing exercises, documentary paper edit
 
 ## Under the hood
 
-The agent writes, designs, and directs. Picture and type follow [the craft note](skills/creator-runbook/references/craft.md). A missing shot is rendered headless, as in [the render path](skills/creator-runbook/references/render.md): Blender by default, or Maya or After Effects when that project and its renderer are already on the machine. The cut is a Premiere sequence executed with FFmpeg. A spoken line is a performance from [the voice note](skills/creator-runbook/references/voice.md). The included helper uses Python, Pillow, and FFmpeg to assemble those finished shots, draw an intertitle when a chapter card is actually called for, and mux captions. Your footage and channel history stay in a private working directory.
+The agent writes, designs, and directs. Picture and type follow [the craft note](skills/creator-runbook/references/craft.md). A missing shot is drawn by the agent, as in [the render path](skills/creator-runbook/references/render.md). The cut is executed with FFmpeg. A spoken line is a performance from [the voice note](skills/creator-runbook/references/voice.md). The included helper uses Python, Pillow, and FFmpeg to assemble those finished shots, draw an intertitle when a chapter card is actually called for, and mux captions. Your footage and channel history stay in a private working directory.
 
 The files in `examples/motion-notes` and `examples/last-light` are assembler fixtures. They are not the visual standard.
 
