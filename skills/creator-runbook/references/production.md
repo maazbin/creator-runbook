@@ -4,6 +4,8 @@ The creator asks for the result in chat and, when they have material, gives acce
 
 Produce missing picture, type, and sound yourself before you call the helper. Set type in a font engine or in HTML. [Craft](craft.md) is the finish bar. The helper assembles finished shots and can draw an intertitle. It is not the design.
 
+For written or static content, use the same configure, claim and finish commands with the appropriate [post kind](episode-contract.md). The video setup and outputs below apply to filmed commissions.
+
 ## One commission
 
 Create a private working directory outside the public checkout for briefs, licensed material, receipts and exports. Copy only relevant assets obtained with the creator's access. Keep the original read-only. A local channel profile needs id, name, platform, niche, audience, language and editorial voice. Give each distinct destination a different stable id, even for two accounts on the same platform. Optional fields are format (portrait, square or landscape), seconds (default 45), accent (hex), delivery (captioned or voiced), font (local font with the required glyphs), voice_model and sources (a map of evidence IDs to precise descriptions and locators).

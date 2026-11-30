@@ -34,6 +34,10 @@ Give me the playable masters, captions, and the YouTube and Bilibili posts.
 
 For your own footage, replace the brief and give the agent the folder. To keep the skill across projects, ask the agent to install `skills/creator-runbook`. It follows the [Agent Skills specification](https://agentskills.io/specification).
 
+## Decide what to post
+
+Ask the agent, “Which version of this idea belongs on LinkedIn and YouTube? Give me the actual copy and one opening to test on each.” It chooses a format per audience, supplies the relevant title, body, description, assets and links, and sets a comparison before release. An account with no performance history starts with an editorial hypothesis. [See the text-only LinkedIn example](examples/distribution/linkedin.json) and [the selection and testing guide](skills/creator-runbook/references/posting.md).
+
 ## Coming from Filmcraft
 
 Creator Runbook includes Filmcraft’s writing exercises, documentary paper edits and offline booklet animation. Install `skills/creator-runbook` for the full workflow. For a chat-only model, paste [the standalone brief](START-HERE.txt).

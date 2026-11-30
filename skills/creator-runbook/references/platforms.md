@@ -4,7 +4,7 @@ Recheck the destination's own help page on the day you deliver. Caps move. The r
 
 Export one finished master per aspect the commission needs. A second aspect is a reframe: new crop, new type size, new first second when the player is vertical. It is not a 16:9 file with bars, and it is not the long cut pasted into a square.
 
-When the brief is "everywhere", ship two films and the covers:
+For an open distribution brief, choose destinations and formats with [the posting guide](posting.md) first. A selected text post needs copy; a carousel needs ordered cards. When both long and short video are selected, prepare the corresponding film assets:
 
 - A long master, 16:9, for the places where someone watches a documentary or an essay.
 - A short master, 9:16, whose claim is on screen before the first second ends.
@@ -28,7 +28,7 @@ Container for every master: MP4, H.264, yuv420p, AAC-LC, 48 kHz, stereo, moov at
 | Xiaohongshu | 9:16 video, 3:4 cover | 1080×1920, cover 1080×1440 | Recheck |
 | Facebook Reels | 9:16 | 1080×1920 | Recheck |
 | LinkedIn | 16:9, 4:5, or 1:1 | The professional cut of the long or the square master. Confirm the account's duration cap. | Recheck [LinkedIn video](https://www.linkedin.com/help/linkedin/answer/a7494039) |
-| X | 16:9, 1:1, or 9:16 | Free accounts end sooner than paid ones. Confirm the cap. Attach the clip. | Recheck [X video](https://help.x.com/en/using-x/x-videos) |
+| X video | 16:9, 1:1, or 9:16 | Confirm the account's video duration allowance for this cut. | Recheck [X video](https://help.x.com/en/using-x/x-videos) |
 | Snapchat | 9:16 | 1080×1920 | Recheck |
 | Threads | 9:16 or 1:1 | Use the short master. | Recheck |
 

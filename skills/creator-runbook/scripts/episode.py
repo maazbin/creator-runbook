@@ -50,6 +50,31 @@ def validate(draft, cfg):
         raise ValueError("Episode channel or platform does not match the assignment")
     if draft.get("language") != cfg["language"]:
         raise ValueError("Episode language label must match the assignment")
+    kind = draft.get("kind", "video")
+    counts = {"text": (0, 0), "image": (1, 1), "document": (1, 1), "carousel": (2, None)}
+    if kind not in ("video", *counts):
+        raise ValueError("Choose video, text, image, document or carousel")
+    if "public_title" in draft:
+        cut.required_text(draft, "public_title", "public composer field")
+    if "release" in draft:
+        if not isinstance(draft["release"], dict):
+            raise ValueError("release must be an object")
+        for key in ("reason", "link_placement", "hypothesis", "variant_b", "measure", "decision"):
+            cut.required_text(draft["release"], key, "release")
+    if kind != "video":
+        if draft.get("scenes"):
+            raise ValueError("Still and written posts take attachments instead of scenes")
+        files = draft.get("attachments", [])
+        low, high = counts[kind]
+        if not isinstance(files, list) or len(files) < low or (high is not None and len(files) > high):
+            raise ValueError(f"Incorrect number of attachments for {kind}")
+        for file in files:
+            suffixes = {".pdf"} if kind == "document" else {".jpg", ".jpeg", ".png", ".webp"}
+            if not isinstance(file, str) or Path(file).suffix.lower() not in suffixes:
+                raise ValueError(f"Unsupported {kind} attachment: {file}")
+        return
+    if draft.get("attachments"):
+        raise ValueError("Video assets belong in scenes")
     scenes = draft.get("scenes")
     if not isinstance(scenes, list) or not scenes:
         raise ValueError("Episode needs scenes")
@@ -340,6 +365,23 @@ def stamp(seconds):
 
 
 def build(stage, asset_root, cfg, draft, executable):
+    if draft.get("kind", "video") == "video":
+        build_video(stage, asset_root, cfg, draft, executable)
+    else:
+        for index, name in enumerate(draft.get("attachments", []), start=1):
+            src = Path(asset(asset_root, name))
+            shutil.copyfile(src, stage / f"{index:02d}-{src.name}")
+    (stage / "post.txt").write_text(draft["post"].strip() + "\n", encoding="utf-8")
+    if "public_title" in draft:
+        (stage / "title.txt").write_text(draft["public_title"].strip() + "\n", encoding="utf-8")
+    for name, data in (("episode", draft), ("channel", cfg), ("release", draft.get("release"))):
+        if data is not None:
+            (stage / f"{name}.json").write_text(
+                json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8"
+            )
+
+
+def build_video(stage, asset_root, cfg, draft, executable):
     ff = shutil.which(executable)
     if not ff:
         raise ValueError("Host is missing FFmpeg. Configure CREATOR_FFMPEG")
@@ -376,13 +418,6 @@ def build(stage, asset_root, cfg, draft, executable):
         cut.validate(plan)
         cut.render(ff, plan, work, stage / "video.mp4")
     (stage / "captions.srt").write_text("\n\n".join(captions) + "\n", encoding="utf-8")
-    (stage / "post.txt").write_text(draft["post"].strip() + "\n", encoding="utf-8")
-    (stage / "episode.json").write_text(
-        json.dumps(draft, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
-    (stage / "channel.json").write_text(
-        json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
     (stage / "script.txt").write_text(
         "\n\n".join(s["voice"] for s in draft["scenes"] if s["voice"]) + "\n", encoding="utf-8"
     )

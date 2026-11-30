@@ -75,6 +75,44 @@ class CreatorTest(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     episode.validate(bad, self.cfg)
 
+    def test_platform_posts_use_only_the_selected_assets(self):
+        draft = fixture("distribution", "linkedin")
+        cfg = {**self.cfg, "id": draft["channel"], "platform": "linkedin", "language": "en"}
+        channels.configure(self.db, cfg)
+        assets = self.root / "assets" / cfg["id"]
+        assets.mkdir(parents=True)
+        for name in ("first.png", "second.jpg", "paper.pdf"):
+            (assets / name).write_bytes(name.encode())
+        for kind, names in (("text", []), ("image", ["first.png"]), ("document", ["paper.pdf"]),
+                            ("carousel", ["second.jpg", "first.png"])):
+            with self.subTest(kind=kind):
+                job = channels.claim(self.db, cfg["id"], kind)
+                item = {**draft, "kind": kind, "attachments": names}
+                if kind == "document":
+                    item["public_title"] = "The folded proof"
+                path = Path(channels.deliver(self.db, self.root, job["job"], job["token"], item,
+                                             "no-video-engine-installed"))
+                self.assertEqual((path / "post.txt").read_text(encoding="utf-8").strip(), draft["post"])
+                self.assertEqual(json.loads((path / "release.json").read_text()), draft["release"])
+                self.assertFalse((path / "video.mp4").exists())
+                self.assertEqual((path / "title.txt").exists(), kind == "document")
+                for index, name in enumerate(names, 1):
+                    self.assertEqual((path / f"{index:02d}-{name}").read_bytes(), name.encode())
+
+    def test_invalid_carousel_can_be_corrected_on_same_job(self):
+        draft = fixture("distribution", "linkedin")
+        cfg = {**self.cfg, "id": draft["channel"], "platform": "linkedin", "language": "en"}
+        channels.configure(self.db, cfg)
+        job = channels.claim(self.db, cfg["id"], "proof")
+        item = {**draft, "kind": "carousel", "attachments": ["good.png", "../other/image.jpg"]}
+        assets = self.root / "assets" / cfg["id"]
+        assets.mkdir(parents=True)
+        (assets / "good.png").write_bytes(b"fixture")
+        with self.assertRaisesRegex(ValueError, "out-of-channel"):
+            channels.deliver(self.db, self.root, job["job"], job["token"], item, "unused")
+        self.assertFalse(any((self.root / "deliveries" / cfg["id"]).iterdir()))
+        channels.deliver(self.db, self.root, job["job"], job["token"], draft, "unused")
+
     def test_cli_delivers_and_replays_once(self):
         ff = shutil.which(os.getenv("CREATOR_FFMPEG", "ffmpeg"))
         if not ff:

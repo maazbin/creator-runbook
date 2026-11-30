@@ -4,10 +4,14 @@ description: >
   Write, stage, render and review documentaries, explainers, animations and
   creator shorts from a brief or supplied footage. Includes sourced scripts,
   worked shot plans and headless production for agents with limited context.
+  Select and test channel-specific formats, write ready-to-paste posts, and
+  package text, images, documents, carousels or video.
 license: MIT
 ---
 
 # Creator Runbook
+
+**Choose the post before producing media.** When the creator asks what to post or where an idea will work, start with [destination selection and testing](references/posting.md). Use the audience, objective, available evidence and account history to choose a format. A LinkedIn text post can be the complete deliverable. In a mixed campaign, only the video entries continue through the film workflow. Honor an explicitly commissioned film or platform.
 
 Start with what the audience should be able to see or understand by the last frame. Use the same shot plan for writing and rendering. For a script request, deliver the recording copy and that plan. For a finished video, carry the plan through playback.
 
