@@ -1,0 +1,17 @@
+{
+  "channel": "studio-notes",
+  "platform": "linkedin",
+  "language": "en",
+  "kind": "text",
+  "title": "The folded proof",
+  "angle": "When a printer’s proof makes the page order look wrong",
+  "post": "Would you send a proof back if page 16 appeared beside page 1?\n\nIn a 16-page saddle-stitched booklet, those two pages share the outside sheet. Fold it once and page 1 becomes the front cover. Turn it over and page 16 is the back.\n\nBefore approving the order, fold a paper dummy. It’s a check you can do at your desk.\n\nThe worked example is on GitHub: https://github.com/maazbin/creator-runbook/blob/main/skills/creator-runbook/examples/booklet/film.json",
+  "release": {
+    "reason": "Untested. A production designer can try this check at a desk from the written instructions.",
+    "link_placement": "Final line of LinkedIn body, pointing directly to the example plan.",
+    "hypothesis": "A question about a real approval decision will lead more readers to open the worked example.",
+    "variant_b": "Page 16 belongs beside page 1 on this printer’s proof.",
+    "measure": "Replace only the first paragraph. Compare outbound link clicks per impression at 7 days on the same account, if the account exposes both counts. Record raw clicks and impressions.",
+    "decision": "Lead with A. Use the better opening again if the directional difference repeats across two comparable organic pairs. With sparse clicks, unequal promotion or missing counts, record inconclusive."
+  }
+}
