@@ -83,7 +83,12 @@ def validate(draft, cfg):
     goal = cfg.get("seconds", 45)
     if abs(duration - goal) > max(1, goal * 0.15):
         raise ValueError(f"Total picture budget {duration:g}s is outside the {goal:g}s commission")
+    needs_picture = cfg.get("require_picture") is True or draft.get("require_picture") is True
+    if needs_picture and not any(scene.get("layout") == "media" for scene in scenes):
+        raise ValueError("Image-led video needs at least one actual picture in a media scene")
     for s in scenes:
+        if needs_picture and s.get("layout") != "media" and s.get("basis") != "transition":
+            raise ValueError(f"{s['id']}: supply a picture for this image-led scene")
         if "caption" in s and not isinstance(s["caption"], str):
             raise ValueError("caption must be text")
         layout = s.get("layout")

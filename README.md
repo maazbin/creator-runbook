@@ -29,6 +29,8 @@ python skills/creator-runbook/scripts/dashboard.py --desk .scratch/studio-demo -
 
 ## Make the film
 
+**See a photograph change the story.** The first Apollo 8 Earthrise frame was black and white. Watch the lunar horizon as the cut switches to the color exposure. [Play the 17-second film](https://raw.githubusercontent.com/maazbin/creator-runbook/main/examples/earthrise/film.mp4) · [Photographs, sources and edit notes](examples/earthrise/README.md) · [Use the same workflow on another subject](skills/creator-runbook/references/image-led-edit.md).
+
 Give your coding agent a brief and any footage you want it to use. Creator Runbook takes it from a sourced script to a playable film. A smaller model can work one shot at a time: pair a line with a visible change, render the difficult moment, and check whether a viewer can follow it on mute. The [worked booklet edit](skills/creator-runbook/examples/booklet/film.json) shows that handoff from sentence to screen.
 
 The finish is a designed frame: real typography, a grade, and a join that means something. Shorts and long-form documentaries. YouTube, Instagram, TikTok, Bilibili, Douyin, Xiaohongshu, and the other players in [the platform list](skills/creator-runbook/references/platforms.md).
