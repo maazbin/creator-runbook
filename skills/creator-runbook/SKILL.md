@@ -11,6 +11,8 @@ license: MIT
 
 # Creator Runbook
 
+For an ongoing production, open the [local studio](references/studio.md) and use the project's brief, research, script, production, review and release folders. Link channel assignments to that project. Read its human feedback when starting a revision or a new packet. Keep source materials and creator feedback in the private desk.
+
 **Choose the post before producing media.** When the creator asks what to post or where an idea will work, start with [destination selection and testing](references/posting.md). Use the audience, objective, available evidence and account history to choose a format. A LinkedIn text post can be the complete deliverable. In a mixed campaign, only the video entries continue through the film workflow. Honor an explicitly commissioned film or platform.
 
 Start with what the audience should be able to see or understand by the last frame. Use the same shot plan for writing and rendering. For a script request, deliver the recording copy and that plan. For a finished video, carry the plan through playback.

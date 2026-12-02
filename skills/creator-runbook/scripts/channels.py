@@ -13,6 +13,7 @@ import sys
 import tempfile
 
 import episode
+import studio
 
 UTC = timezone.utc
 SKILL = Path(__file__).resolve().parents[1]
@@ -57,6 +58,7 @@ def connect(root):
             title TEXT, angle TEXT, path TEXT, issue TEXT, UNIQUE(channel,request_id));
         CREATE INDEX IF NOT EXISTS recent ON jobs(channel,status,id);
     """)
+    studio.init(db, root)
     return db
 
 
@@ -82,7 +84,7 @@ def configure(db, data):
     return {"channel": data["id"]}
 
 
-def claim(db, channel, request_id, now=None):
+def claim(db, channel, request_id, now=None, project=None):
     if not ID.fullmatch(request_id):
         raise ValueError("Choose a stable lowercase request ID")
     now = now or datetime.now(UTC)
@@ -98,6 +100,8 @@ def claim(db, channel, request_id, now=None):
         job = db.execute(
             "SELECT * FROM jobs WHERE channel=? AND request_id=?", (channel, request_id)
         ).fetchone()
+        if project:
+            studio.bind(db, project, job["id"])
         if job["status"] in ("ready", "blocked") or (
             job["status"] == "working" and job["available"] > ts
         ):
@@ -112,7 +116,11 @@ def claim(db, channel, request_id, now=None):
             "ORDER BY id DESC LIMIT 16",
             (channel,),
         ).fetchall()
+        link = db.execute("SELECT project FROM project_jobs WHERE job=?", (job["id"],)).fetchone()
         return {
+            "project": link[0] if link else None,
+            "project_brief": studio.require(db, link[0]) if link else None,
+            "feedback": studio.reviews(db, link[0], limit=20) if link else [],
             "job": job["id"],
             "token": token,
             "request": request_id,
@@ -177,6 +185,10 @@ def writing_packet(job, root):
         "channel": job["channel"],
         "available_assets": names,
         "recent": job["recent"],
+        "project": job.get("project"),
+        "project_directory": str(studio.project_dir(root, job["project"])) if job.get("project") else None,
+        "feedback": job.get("feedback", []),
+        "project_brief": job.get("project_brief"),
     }
 
 
@@ -195,6 +207,7 @@ def main():
     c = sub.add_parser("claim")
     c.add_argument("channel")
     c.add_argument("request_id")
+    c.add_argument("--project", help="Associate this assignment with a studio project")
     for k in ("finish", "block"):
         c = sub.add_parser(k)
         c.add_argument("job", type=int)
@@ -229,7 +242,7 @@ def main():
                 raise ValueError("Retry needs a blocked job")
             out = {"queued": args.job}
         elif args.cmd == "claim":
-            out = claim(db, args.channel, args.request_id)
+            out = claim(db, args.channel, args.request_id, project=args.project)
             if "token" in out:
                 out["brief"] = writing_packet(out, root)
         elif args.cmd == "finish":
