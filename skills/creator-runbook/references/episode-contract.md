@@ -8,6 +8,8 @@ For a distribution or testing brief, include a `release` object with six nonempt
 
 ## Video drafts
 
+For a voiced news reaction, follow [the reaction short](reaction-short.md). Set `require_reaction_proof` on the channel or draft and include the `reaction_proof` object from that guide in the draft. Its media paths are relative to the channel asset folder. Delivery checks those cues in the staged MP4 before marking the assignment ready. For a scored commission, also set `require_music` to `true` alongside `require_reaction_proof`. A channel requirement takes precedence over an individual draft.
+
 For an image-led commission, set `"require_picture": true` in the draft or channel profile. This rejects an all-intertitle video and requires a `media` scene with a file for every substantive beat. A genuinely connective intertitle can use the existing `transition` basis. A draft cannot disable the profile's requirement. The producer still inspects each picture for relevance and rights.
 
 Return one JSON object. Top-level fields are channel (profile id), platform, language (exact profile values), title, angle (a specific editorial question or story), post (public copy in the destination's register), and scenes in edit order. Sum seconds to the requested runtime, using whole frames at the profile’s fps (default 24). The validator allows a 15% runtime tolerance, with a one-second minimum margin. Respect stricter runtimes in the actual commission.

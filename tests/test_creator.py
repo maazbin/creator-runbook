@@ -45,6 +45,17 @@ class CreatorTest(unittest.TestCase):
             episode.validate(draft, config)
         episode.validate(draft, self.cfg)
 
+    def test_reaction_profile_sends_directions_and_blocks_unverified_delivery(self):
+        cfg = {**self.cfg, "require_reaction_proof": True, "require_music": True}
+        channels.configure(self.db, cfg)
+        job = channels.claim(self.db, cfg["id"], "reaction")
+        packet = channels.writing_packet(job, self.root)
+        self.assertIn("scripts/check_reaction.py", packet["directions"])
+        draft = {**fixture("motion-notes", "episode"), "require_reaction_proof": False}
+        with self.assertRaisesRegex(ValueError, "proof file"):
+            channels.deliver(self.db, self.root, job["job"], job["token"], draft, "ffmpeg")
+        self.assertEqual(channels.own(self.db, job["job"], job["token"])["status"], "working")
+
     def test_parallel_claim_and_reclaim(self):
         now = datetime.now(timezone.utc)
         other = channels.connect(self.root)
