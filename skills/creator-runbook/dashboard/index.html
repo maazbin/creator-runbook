@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Creator Runbook · Studio</title>
+    <link rel="stylesheet" href="/studio.css" />
+    <script src="/studio.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div id="shell">
+      <aside>
+        <div class="brand">
+          <i class="brandmark" aria-hidden="true"><b></b><b></b><b></b></i
+          ><span>Creator Runbook</span>
+        </div>
+        <div class="rail-title">Workspace</div>
+        <nav id="nav" aria-label="Workspace"></nav>
+        <div class="rail-title with-action">
+          Projects
+          <button
+            data-act="new"
+            aria-label="Create project"
+            title="Create project"
+          >
+            +
+          </button>
+        </div>
+        <div id="projects"></div>
+        <div class="rail-foot"><i></i><span>Local workspace</span></div>
+      </aside>
+      <section class="app">
+        <header>
+          <button id="mobile" aria-label="Toggle navigation">☰</button>
+          <div class="crumb">Studio <span>/</span> <b id="crumb"></b></div>
+          <button class="outline" data-act="new">+ New project</button>
+        </header>
+        <main id="main" tabindex="-1" aria-live="polite"></main>
+      </section>
+    </div>
+    <dialog id="dlg"><div id="modal"></div></dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>

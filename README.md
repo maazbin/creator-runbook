@@ -2,6 +2,33 @@
 
 **Describe the film. Get the masters back.**
 
+![Creator Runbook's local studio showing the Last Train project, release mix, six-stage pipeline and platform packets](docs/images/studio-overview.png)
+
+## Open your production studio
+
+From the repository root, start the dashboard with Python 3.10 or later.
+
+```sh
+python skills/creator-runbook/scripts/dashboard.py --open
+```
+
+Open **New project** to create the production folders. Follow a film from brief through delivery, play the current cut and open each platform’s copy and assets. Record what worked, what to improve and what to test next. The coding agent receives those notes when it claims the next assignment linked to the project. [Directory layout and queue handoff](skills/creator-runbook/references/studio.md)
+
+<details><summary>See a platform packet and try the public walkthrough</summary>
+
+![A platform packet showing the public LinkedIn text and review action](docs/images/studio-platform.png)
+
+The screenshots use the public Last Train short. To explore the same project in a separate demo desk, run the first command once and the second whenever you want to open it.
+
+```sh
+python examples/studio_demo.py --desk .scratch/studio-demo
+python skills/creator-runbook/scripts/dashboard.py --desk .scratch/studio-demo --port 4189 --open
+```
+
+</details>
+
+## Make the film
+
 Give your coding agent a brief and any footage you want it to use. Creator Runbook takes it from a sourced script to a playable film. A smaller model can work one shot at a time: pair a line with a visible change, render the difficult moment, and check whether a viewer can follow it on mute. The [worked booklet edit](skills/creator-runbook/examples/booklet/film.json) shows that handoff from sentence to screen.
 
 The finish is a designed frame: real typography, a grade, and a join that means something. Shorts and long-form documentaries. YouTube, Instagram, TikTok, Bilibili, Douyin, Xiaohongshu, and the other players in [the platform list](skills/creator-runbook/references/platforms.md).
