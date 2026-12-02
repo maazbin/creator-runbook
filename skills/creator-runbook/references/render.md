@@ -1,12 +1,12 @@
 # Render a shot
 
-A shot has thickness, a camera, and a light. It is the picture a professional 3D program would render and a professional edit would cut. Blender, Maya, After Effects, and Premiere are that standard. They are not programs to install or open.
+Select the visual medium from the brief. An archival image carries its own light, texture and perspective. Start those sequences with [the image-led edit](image-led-edit.md). The instructions below are for an original staged animation.
 
-You draw the shot. A stroked outline, a flat diagram, or a wireframe is not a shot. An image model does not paint words, numbers, captions, or the diagram.
+For animation, choose the framing, geometry, light and silhouette. Typeset words and numbers separately so the exported frame preserves their spelling and legibility.
 
 ## How
 
-Draw it in code, then encode it with FFmpeg. The creator does not open an editor, and you do not open one either.
+Stage the missing action in code, then encode it with FFmpeg. Work headlessly throughout.
 
 - The subject has a top and a side. Project it from a camera. One key, colored from the palette, and one fill. Shadows sit on the ground.
 - Words come from a font file named in the consistency document. A word that moves travels with the object it names. A still title is set in the same frame or composited with FFmpeg. The default font is not used.

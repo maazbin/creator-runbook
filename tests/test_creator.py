@@ -30,6 +30,21 @@ class CreatorTest(unittest.TestCase):
         self.cfg = fixture("motion-notes", "profile")
         channels.configure(self.db, self.cfg)
 
+    def test_image_led_draft_requires_pictures_for_substantive_scenes(self):
+        draft = fixture("motion-notes", "episode")
+        config = {**self.cfg, "require_picture": True}
+        episode.validate(draft, config)
+        draft["require_picture"] = False
+        for scene in draft["scenes"]:
+            scene["layout"] = "statement"
+            scene.pop("file", None)
+        with self.assertRaisesRegex(ValueError, "actual picture"):
+            episode.validate(draft, config)
+        draft["scenes"][0].update(layout="media", file="opening.jpg")
+        with self.assertRaisesRegex(ValueError, "supply a picture"):
+            episode.validate(draft, config)
+        episode.validate(draft, self.cfg)
+
     def test_parallel_claim_and_reclaim(self):
         now = datetime.now(timezone.utc)
         other = channels.connect(self.root)
@@ -93,7 +108,7 @@ class CreatorTest(unittest.TestCase):
                 path = Path(channels.deliver(self.db, self.root, job["job"], job["token"], item,
                                              "no-video-engine-installed"))
                 self.assertEqual((path / "post.txt").read_text(encoding="utf-8").strip(), draft["post"])
-                self.assertEqual(json.loads((path / "release.json").read_text()), draft["release"])
+                self.assertEqual(json.loads((path / "release.json").read_text(encoding="utf-8")), draft["release"])
                 self.assertFalse((path / "video.mp4").exists())
                 self.assertEqual((path / "title.txt").exists(), kind == "document")
                 for index, name in enumerate(names, 1):

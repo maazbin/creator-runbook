@@ -6,13 +6,23 @@ System.Speech, macOS `say`, and eSpeak do not perform. Do not use them. The help
 
 ## Which engine
 
-Use the first case that is true. Stay with that speaker for the whole film.
+Cast from the brief, then the channel's recorded preference. Record the spoken language, delivery locale, provider and exact speaker ID plus a short direction in the project. Treat the language used to request the film, device region and subject's nationality as independent of the narrator. Keep the same speaker across the film unless the script calls for several.
 
 1. The creator supplied a recording, or an authorized voice. Use that take. Cut on a breath. Do not resynthesize a line you already have.
-2. The creator named a provider, or one is already authorized on the machine. Send the words in the spoken field and the direction in that provider's own direction field. Preview the turn, the line where the feeling changes, before you spend a run on the full film.
-3. Otherwise a neural voice through `edge-tts`. Install it with `pip install edge-tts`. It needs no key. One voice for the film's language: `en-US-AndrewNeural` for English, `zh-CN-YunxiNeural` for Chinese. For another language, run `python -m edge_tts --list-voices` and take the first Neural voice whose locale matches. Write the name in the consistency document. Do not change it per line.
+2. For synthesized speech, audition an available speaker matching that choice. A connected provider is useful when it offers the intended speaker and locale. If it lacks the voice, try another authorized engine with the same locale. If an explicitly commissioned voice remains unavailable, flag the pickup and carry on with the picture.
+3. For Edge neural speech, list voices with `python -m edge_tts --list-voices` and select the exact identifier. For otherwise unspecified English, a reproducible starting choice is `en-US-AndrewNeural` (US English). For a British English brief, try `en-GB-RyanNeural`. Record the choice as an assumption when the creator left it open. Audition a full sentence containing the hardest name. Use a pronunciation adjustment for that word while preserving the speaker.
 
 That service accepts rate and pitch. It does not accept a style tag. A style tag is dropped or replaced with the wrong clip, so do not send one.
+
+## Record a selected voice
+
+With FFmpeg on PATH and `edge-tts` installed, put the spoken passage in a UTF-8 text file. Run the bundled helper from the skill directory:
+
+```sh
+python scripts/record_take.py voice.txt take.wav --locale en-US --speaker en-US-AndrewNeural
+```
+
+It checks the provider's catalog, prints the actual locale and speaker, and writes a 48 kHz WAV ready for a scene's audio field. If the brief specifies a locale, always pass it; a mismatched speaker or unavailable voice fails before recording. For multilingual productions, select and verify each cast member on their own terms.
 
 ## Write the line
 
