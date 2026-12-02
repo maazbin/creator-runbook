@@ -156,7 +156,25 @@ def deliver(db, root, job, token, draft, ff):
     with tempfile.TemporaryDirectory(dir=dest) as tmp:
         stage = Path(tmp) / "episode"
         stage.mkdir()
-        episode.build(stage, root / "assets" / cfg["id"], cfg, draft, ff)
+        assets = root / "assets" / cfg["id"]
+        reaction = draft.get("kind", "video") == "video" and (
+            cfg.get("require_reaction_proof") or draft.get("require_reaction_proof")
+            or "reaction_proof" in draft
+        )
+        if reaction:
+            import check_reaction
+
+            proof = draft.get("reaction_proof")
+            scored = bool(cfg.get("require_music") or draft.get("require_music"))
+            def verify(master=None):
+                _, failures = check_reaction.inspect(proof, assets, master, ffmpeg=ff,
+                                                     channel_assets=True, require_music=scored)
+                if failures:
+                    raise ValueError("Repair reaction cues: " + " | ".join(failures))
+            verify()
+        episode.build(stage, assets, cfg, draft, ff)
+        if reaction:
+            verify(stage / "video.mp4")
         final = dest / f"{job:06d}-{token[:8]}"
         with transaction(db):
             own(db, job, token)
@@ -178,6 +196,8 @@ def writing_packet(job, root):
         if f.is_file() and f.resolve().is_relative_to(assets.resolve())
     ]
     posting = (SKILL / "references/posting.md").read_text(encoding="utf-8")
+    if job["channel"].get("require_reaction_proof"):
+        contract += "\n\n" + (SKILL / "references/reaction-short.md").read_text(encoding="utf-8")
     return {
         "directions": contract,
         "script_desk": skill,
