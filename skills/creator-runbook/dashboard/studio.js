@@ -2,13 +2,14 @@
 const $ = (s) => document.querySelector(s),
   home = $("#main"),
   dlg = $("#dlg");
-const pages = ["Overview", "Pipeline", "Platforms", "Feedback", "Files"];
+const pages = ["Overview", "Pipeline", "Platforms", "Feedback", "Files", "Content library"];
 const paths = [
   "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
   "M4 6h16 M4 12h12 M4 18h8 M4 4v4 M16 10v4 M12 16v4",
   "M12 3l9 5-9 5-9-5z M3 12l9 5 9-5 M3 16l9 5 9-5",
   "M4 4h16v12H9l-5 4z M8 8h8 M8 12h5",
   "M3 6h7l2 2h9v12H3z",
+  "M3 4h18v16H3z M3 10h18 M9 4v16",
 ];
 const icon = (i) =>
   '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' +
@@ -153,6 +154,7 @@ function render() {
   const heading =
     '<div class="heading"><h1>' +
     {
+      "Content library": "Content library",
       Overview: "Studio overview",
       Pipeline: "Production pipeline",
       Platforms: "Platform releases",
@@ -174,6 +176,11 @@ function render() {
           btn("new", "Create project", "primary"),
       ) +
       (view === "Pipeline" ? queue() : "");
+    return;
+  }
+  if (view === "Content library") {
+    home.innerHTML = heading + '<div id="library" aria-busy="true">Loading projects…</div>';
+    showLibrary($("#library"));
     return;
   }
   if (view === "Overview")
@@ -359,6 +366,37 @@ function packets(p, f = "") {
         "</div>"
     : card('<p class="muted">No platform packets in this view.</p>');
 }
+function packetPreview(packet) {
+  const videos = packet.files.filter((f) => /\.(mp4|webm)$/i.test(f.name));
+  if (videos.length) return videos.map((f) => '<figure class="assetpreview"><video controls playsinline preload="metadata" aria-label="' + esc(f.name) + '" src="' + esc(f.url) + '"></video>' + (videos.length > 1 ? '<figcaption>' + esc(f.name) + '</figcaption>' : '') + '</figure>').join("");
+  if (!["Image", "Carousel"].includes(packet.kind)) return "";
+  return '<div class="imageproofs">' + packet.files.filter((f) => /\.(jpg|jpeg|png|webp)$/i.test(f.name)).map((f) => '<a href="' + esc(f.url) + '" target="_blank" rel="noopener"><img src="' + esc(f.url) + '" alt="' + esc(f.name) + '" loading="lazy"></a>').join("") + '</div>';
+}
+async function showLibrary(target) {
+  try {
+    const projects = await Promise.all(state.projects.map(async ({id}) => {
+      if (id === state.project.id) return state.project;
+      const result = await fetch("/api/state?project=" + encodeURIComponent(id));
+      if (!result.ok) throw Error("Could not load the project library.");
+      return (await result.json()).project;
+    }));
+    if (!target.isConnected) return;
+    const platforms = [...new Set(["YouTube","TikTok","Instagram","Bilibili","X","LinkedIn", ...projects.flatMap(p => p.packets.map(k => k.platform))])];
+    const rows = projects.map(p => {
+      const project = '<button class="libproject" data-act="project" data-val="' + esc(p.id) + '">' + (p.cover ? '<img src="' + esc(p.cover) + '" alt="">' : '') + '<strong>' + esc(p.title) + '</strong></button>';
+      const cells = platforms.map(platform => {
+        const packets = p.packets.filter(k => k.platform === platform);
+        return '<td data-platform="' + esc(platform) + '">' + (packets.length ? packets.map(k => '<button class="libpacket" data-act="librarypacket" data-project="' + esc(p.id) + '" data-val="' + esc(k.id) + '" aria-label="' + esc([p.title, platform, k.kind, k.status].join(", ")) + '"><strong>' + esc(k.kind) + '</strong><small>' + esc(k.status) + '</small></button>').join("") : '<span class="missing" aria-label="No platform content">—</span>') + '</td>';
+      }).join("");
+      return '<tr><th scope="row">' + project + '</th>' + cells + '</tr>';
+    }).join("");
+    target.innerHTML = '<p class="muted">Choose a platform entry to preview its content and copy.</p><div class="libscroll"><table class="libtable"><thead><tr><th scope="col">Project</th>' + platforms.map(p => '<th scope="col">' + esc(p) + '</th>').join("") + '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+  } catch (e) {
+    target.textContent = e.message;
+  } finally {
+    target.removeAttribute("aria-busy");
+  }
+}
 function fileList(list) {
   return list.length
     ? list
@@ -485,7 +523,20 @@ document.addEventListener("click", async (e) => {
     p = state?.project;
   try {
     if (a === "nav") return nav(v);
+    if (a === "librarypacket") {
+      const target = b.dataset.project;
+      current = target;
+      view = "Platforms";
+      filter = "";
+      await load();
+      if (state.project?.id === target) {
+        const index = state.project.packets.findIndex((item) => item.id === v);
+        if (index >= 0) home.querySelector('[data-act="openpacket"][data-val="' + index + '"]')?.click();
+      }
+      return;
+    }
     if (a === "project") {
+      if (view === "Content library") view = "Overview";
       current = v;
       stageView = "";
       filter = "";
@@ -581,7 +632,7 @@ document.addEventListener("click", async (e) => {
       const x = p.packets[Number(v)];
       modal(
         x.platform + " · " + x.kind,
-        status(x.status) +
+        status(x.status) + packetPreview(x) +
           (x.title ? '<h3 class="subhead">' + esc(x.title) + "</h3>" : "") +
           (x.post
             ? '<div class="flex subhead"><h3>Post copy</h3>' +
