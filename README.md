@@ -2,7 +2,15 @@
 
 **Describe the film. Get the masters back.**
 
-![Creator Runbook's local studio showing the Last Train project, release mix, six-stage pipeline and platform packets](docs/images/studio-overview.png)
+## Browse the content library
+
+Each row is a project. Read across to see what goes on YouTube, TikTok, Instagram, Bilibili, X and LinkedIn. Select a project name to open its master. Select a platform entry to see the cut, slides or text prepared for that audience.
+
+![Content library showing seven projects by platform. Making Yarmuk has a ready Instagram carousel, a ready LinkedIn text post and a Bilibili video on hold.](docs/images/content-library.png)
+
+| YouTube · The last train | Instagram · Making Yarmuk |
+| --- | --- |
+| [![The YouTube draft paused on the paper plane beside the train, with its title and post copy below.](docs/images/platform-video.png)](docs/images/platform-video.png) | [![The Instagram release with three carousel slides in order, the caption and three downloadable images.](docs/images/platform-carousel.png)](docs/images/platform-carousel.png) |
 
 ## Open your production studio
 
@@ -14,11 +22,13 @@ python skills/creator-runbook/scripts/dashboard.py --open
 
 Open **New project** to create the production folders. Follow a film from brief through delivery, play the current cut and open each platform’s copy and assets. Record what worked, what to improve and what to test next. The coding agent receives those notes when it claims the next assignment linked to the project. [Directory layout and queue handoff](skills/creator-runbook/references/studio.md)
 
-<details><summary>See a platform packet and try the public walkthrough</summary>
+<details><summary>See the project overview and try the public walkthrough</summary>
+
+![Creator Runbook's local studio showing the Last Train project, release mix, six-stage pipeline and platform packets](docs/images/studio-overview.png)
 
 ![A platform packet showing the public LinkedIn text and review action](docs/images/studio-platform.png)
 
-The screenshots use the public Last Train short. To explore the same project in a separate demo desk, run the first command once and the second whenever you want to open it.
+To explore the public Last Train example in a separate demo desk, run the first command once and the second whenever you want to open it.
 
 ```sh
 python examples/studio_demo.py --desk .scratch/studio-demo
