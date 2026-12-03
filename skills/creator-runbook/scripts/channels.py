@@ -14,6 +14,7 @@ import tempfile
 
 import episode
 import studio
+import series
 
 UTC = timezone.utc
 SKILL = Path(__file__).resolve().parents[1]
@@ -149,6 +150,9 @@ def fail(db, job, token, message):
 def deliver(db, root, job, token, draft, ff):
     row = own(db, job, token)
     cfg = json.loads(row["profile"])
+    link = db.execute("SELECT project FROM project_jobs WHERE job=?", (job,)).fetchone()
+    memory = series.resolve(root, link[0] if link else None, cfg.get("creator_format"))
+    series.check_presenter(memory, draft)
     episode.validate(draft, cfg)
     angle = draft["angle"].strip()
     dest = root / "deliveries" / cfg["id"]
@@ -199,6 +203,7 @@ def writing_packet(job, root):
     if job["channel"].get("require_reaction_proof"):
         contract += "\n\n" + (SKILL / "references/reaction-short.md").read_text(encoding="utf-8")
     return {
+        "creator_format": series.resolve(root, job.get("project"), job["channel"].get("creator_format")),
         "directions": contract,
         "script_desk": skill,
         "publishing": posting,
@@ -224,6 +229,9 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     for k in ("configure", "list", "status"):
         sub.add_parser(k)
+    fmt = sub.add_parser("format", help="Read private series and project format decisions")
+    fmt.add_argument("--project")
+    fmt.add_argument("--series")
     c = sub.add_parser("claim")
     c.add_argument("channel")
     c.add_argument("request_id")
@@ -239,7 +247,9 @@ def main():
     root = args.desk.expanduser().resolve()
     db = connect(root)
     try:
-        if args.cmd == "configure":
+        if args.cmd == "format":
+            out = series.resolve(root, args.project, args.series)
+        elif args.cmd == "configure":
             out = configure(db, read_json())
         elif args.cmd == "list":
             out = [

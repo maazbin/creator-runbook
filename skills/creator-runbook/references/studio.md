@@ -9,6 +9,7 @@ The dashboard's **New project** action creates the following folders in the priv
 ```text
 ~/.creator-runbook/
   channels.sqlite              project stages, job links and human feedback
+  formats/<series>.json         recurring creator format, host, voice and references
   assets/<channel>/            approved inputs for channel jobs
   deliveries/<channel>/        outputs from the existing queue
   projects/<project>/
