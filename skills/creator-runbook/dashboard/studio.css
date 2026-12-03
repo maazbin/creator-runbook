@@ -845,3 +845,30 @@ details summary {
     font-size: 15px;
   }
 }
+
+.libscroll { overflow-x: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; }
+.libtable { border-collapse: collapse; width: 100%; text-align: left; }
+.libtable td,.libtable th { padding: 9px; border-bottom: 1px solid var(--line); }
+.libtable thead th { color: var(--muted); font-size: .82rem; }
+.libproject,.libpacket { background: transparent; border: 0; text-align: left; padding: 4px; }
+.libproject { display: flex; align-items: center; gap: 10px; min-width: 145px; max-width: 220px; line-height: 1.25; }
+.libproject img { height: 55px; width: 42px; object-fit: cover; border-radius: 5px; }
+.libpacket { border-radius: 6px; width: 100%; min-width: 64px; padding: 6px; }
+.libpacket:hover,.libproject:hover { background: var(--violet); }
+.libpacket small { display: block; color: var(--muted); }
+.missing { color: var(--muted); }
+.assetpreview { margin: 14px 0; }
+.assetpreview video { display: block; max-height: 45vh; width: 100%; background: #16171b; border-radius: 9px; }
+.imageproofs { display: flex; gap: 8px; overflow-x: auto; margin-top: 12px; }
+.imageproofs img { max-height: 220px; max-width: 200px; }
+@media (max-width: 700px) {
+ .libscroll { border: 0; background: none; }
+ .libtable,.libtable tbody { display: block; }
+ .libtable thead { position: absolute; clip-path: inset(50%); }
+ .libtable tr { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); background: var(--paper); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 12px; padding: 8px; }
+ .libtable tbody th { grid-column: 1/-1; }
+ .libtable td { border: 0; padding: 6px; }
+ .libtable td::before { content: attr(data-platform); display: block; font-size: .74rem; color: var(--muted); }
+ .libpacket { min-width: 0; padding-left: 0; }
+ .libproject { max-width: none; }
+}
