@@ -11,6 +11,8 @@ license: MIT
 
 # Creator Runbook
 
+**Returning creator or reference-led film?** Resolve the [saved series and project](references/series.md) before writing the hook or choosing an avatar. Use the same private format for queue jobs and custom renders. Check the exported opening frame against it before delivery.
+
 For an ongoing production, open the [local studio](references/studio.md) and use the project's brief, research, script, production, review and release folders. Link channel assignments to that project. Read its human feedback when starting a revision or a new packet. Keep source materials and creator feedback in the private desk.
 
 **Making a faceless news or product reaction? Start with [the reaction short](references/reaction-short.md), including for custom HTML renders.** Before building title cards, save the primary-source picture and the visual for its consequence, audition the question and turn, and choose the score. Mix separate voice and instrumental stems. Run the picture and sound check on the final MP4; a shot plan or contact sheet alone cannot certify a scored reaction.
