@@ -2,6 +2,8 @@
 
 **Describe the film. Get the masters back.**
 
+For a source-led short, put the actual post or document on screen and move the camera to the words that change the story. The [worked editing recipe](skills/creator-runbook/references/evidence-short.md) includes a [six-second shot you can play and scrub locally](skills/creator-runbook/examples/evidence-short/index.html). Open the HTML from a checkout, then edit the cue times and highlight boxes for your own source.
+
 ## Browse the content library
 
 Each row is a project. Read across to see what goes on YouTube, TikTok, Instagram, Bilibili, X and LinkedIn. Select a project name to open its master. Select a platform entry to see the cut, slides or text prepared for that audience.
