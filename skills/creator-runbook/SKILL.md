@@ -11,6 +11,8 @@ license: MIT
 
 # Creator Runbook
 
+**Explaining a real claim from a post, demo, or document?** Use the [evidence-short recipe and playable shot](references/evidence-short.md). It shows how to tie a spoken word to the original pixels, reveal a qualification, and carry a creator's framing and mix into a new topic.
+
 **Returning creator or reference-led film?** Resolve the [saved series and project](references/series.md) before writing the hook or choosing an avatar. Use the same private format for queue jobs and custom renders. Check the exported opening frame against it before delivery.
 
 For an ongoing production, open the [local studio](references/studio.md) and use the project's brief, research, script, production, review and release folders. Link channel assignments to that project. Read its human feedback when starting a revision or a new packet. Keep source materials and creator feedback in the private desk.
