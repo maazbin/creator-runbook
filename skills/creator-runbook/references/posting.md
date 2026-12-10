@@ -17,6 +17,14 @@ For an open brief, recommend the strongest destination first. Give each addition
 
 For another destination, inspect its current composer or official help before promising fields, links, runtime or features. For Douyin and Xiaohongshu, write Chinese copy for the specific audience. Check credits, music rights, applicable synthetic-media labels and mobile previews for the chosen surface. See [video masters](platforms.md) for the formats that need one.
 
+## Choose hashtags and credit creators
+
+Before writing each destination’s copy, look up the topic in the audience’s language. Use native search suggestions, relevant recent posts or current platform guidance. Choose the few terms that accurately describe what viewers will see or learn. Put hashtags in the paste-ready copy when they help readers find the subject. If the composer has a separate topic field, supply its entries in the upload packet.
+
+For each @mention, verify the account on the destination using the original post, an official profile or a link from the creator’s own site. A matching username across platforms is insufficient evidence of identity. If verification is inconclusive, credit the creator by name and link the original work. For example, a filmmaker’s X post can establish their handle for an X credit reply. On LinkedIn, the same footage can be credited by name with the source link.
+
+In the private research or release notes, record the destination, date checked, source URL, selected terms and why they fit. Save the profile evidence for mentions. If native trend data is unavailable, describe the terms as editorial choices. A comparable post’s view count establishes its observed reach. Attributing a reach change to a hashtag requires a separate test.
+
 ## Deliver one upload packet per selected account
 
 Separate the creator's instructions from the words their audience will read. Give the creator the destination, format, reason, upload order, exact filenames, link placement and readiness. Supply the finished attachments or identify the specific missing item. Keep local paths, instructions and unsupported placeholders out of the public fields.
