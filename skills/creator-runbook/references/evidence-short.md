@@ -27,3 +27,11 @@ For another topic, hand the next model a row like this for **each** claim: spoke
 ## Carry a creator's style to another machine
 
 Keep the reusable skill in the repo. In the creator's private pack, include the resolved series JSON, a few labelled reference frames from the approved export, a frame/time index, palette and type roles, a short sound cue sheet, revisions the creator rejected, source credits, and a starter prompt with one replaceable topic. A still of a presenter establishes framing; new dialogue needs an authorized recording or an available presenter service. Make paths relative to the pack. Test from an extracted copy and open an example with the original work folder unavailable.
+
+## Reviewing animation with a presenter
+
+Start the shot plan with the moment the audience can judge for themselves. For example, a character catches a falling parcel without spilling the cup in her other hand. Play the catch at source speed with its sound. On the replay, ask viewers to watch the cup. Hold through the landing so they can decide whether the motion reads cleanly. A claim such as “it feels flawless on first viewing” earns its place when viewers can inspect the same moment.
+
+Where a creator displays panels beneath the animation, preserve both on the replay. Credit the tools in their actual roles and the creator who posted the work. If you introduce a comparison from another artist, change the credit when the footage changes. A shared subject alone does not establish how either film was made.
+
+Take opening and closing presenter placement from the series brief. Inspect the first exported frame, the replay and the last spoken line. Check the final wardrobe and crop in the footage, source panels and covers. On a revision, carry the new title, thumbnails, replies and localized captions through to each platform packet and open the packet to verify them.

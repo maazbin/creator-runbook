@@ -25,6 +25,12 @@ A creator can keep several projects and several accounts on one platform. Choose
 
 Use **Add platform** for hand-prepared work. Agents can write the same files in the project folder. A packet's `platform.json` takes `platform`, `kind`, `status` and an optional `title`. Use the human-readable labels shown in the form. Put public copy in `post.txt`, optional public title in `title.txt`, private test notes in `release.json` and uploadable files alongside them. When a finished queue job already has the packet, link the job and use its existing delivery folder. Refocusing the dashboard reloads disk changes.
 
+## Delivering cuts to the dashboard
+
+Keep the preferred master in `production/master.mp4`. Place other delivered edits in `production/cuts/` with meaningful names. Keep intermediate renders in the edit workspace. Each release folder gets its own actual upload attachment, title and public post. Give separate edits for the same platform distinct packet IDs. An untranslated release can stay on hold with its pending attachment identified.
+
+Open `http://127.0.0.1:4177/?project=PROJECT_ID&packet=PACKET_ID#Platforms` using the running server's port. Select each destination and check its player or image, text, additional replies and tags. Compare the runtime and language with the commissioned cut. Project cuts lists the master and delivered video variants. When working with Runbook Studio, save the project ID as `creator_project` in its local `business.json`; set `creator_port` only for a custom port. When Brand Runbook supplies a creative brief, carry its approved presenter and editorial preferences into the private series format.
+
 ## Human feedback in the next assignment
 
 In **Feedback**, choose **Went well**, **Improve** or **Next experiment**, choose a destination or the whole project, and record the specific observation. Distinguish a viewer's reaction from measured audience results. New and reclaimed assignments receive the latest 20 project notes, including their destination and timestamp. Use relevant feedback while retaining the current brief and evidence.

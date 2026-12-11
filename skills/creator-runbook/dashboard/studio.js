@@ -78,6 +78,7 @@ let state,
     ? decodeURIComponent(location.hash.slice(1))
     : "Overview";
 let current = new URL(location.href).searchParams.get("project") || "",
+  packetId = new URL(location.href).searchParams.get("packet") || "",
   filter = "",
   stageView = "",
   timer,
@@ -89,7 +90,7 @@ function flash(t) {
   clearTimeout(timer);
   timer = setTimeout(() => (el.style.display = "none"), 2400);
 }
-async function load() {
+async function load(onlyIfChanged = false) {
   const seq = ++loadSeq;
   const response = await fetch(
     "/api/state" + (current ? "?project=" + encodeURIComponent(current) : ""),
@@ -103,6 +104,7 @@ async function load() {
   }
   const data = await response.json();
   if (seq !== loadSeq) return;
+  if (onlyIfChanged && JSON.stringify(state) === JSON.stringify(data)) return;
   state = data;
   current = state.project?.id || "";
   render();
@@ -117,8 +119,15 @@ function nav(p) {
 }
 function render() {
   const p = state.project;
+  const visiblePackets = (p?.packets || []).filter(x => !filter || x.kind === filter);
+  const selected = visiblePackets.find(x => x.id === packetId) ||
+    visiblePackets.find(x => x.platform.toLowerCase() === "youtube") || visiblePackets[0];
   const url = new URL(location.href);
   url.hash = view;
+  if (view === "Platforms" && selected) {
+    packetId = selected.id;
+    url.searchParams.set("packet", packetId);
+  } else url.searchParams.delete("packet");
   current
     ? url.searchParams.set("project", current)
     : url.searchParams.delete("project");
@@ -219,8 +228,12 @@ function render() {
       '</span><select id="filter" class="filter" aria-label="Filter by format"><option value="">All formats</option>' +
       selects(options, filter) +
       '</select></div><div style="margin-top:16px">' +
-      packets(p, filter) +
-      "</div>";
+      visiblePackets.map(x => '<button class="release-choice" data-act="openpacket" data-val="' +
+        p.packets.indexOf(x) + '" aria-pressed="' + (x === selected) + '">' +
+        esc(x.platform) + (p.packets.filter(k => k.platform === x.platform).length > 1 ? ' · ' + esc(x.title || x.id) : '') +
+        '</button>').join("") + "</div>" +
+      (selected ? releasePreview(selected, p.packets.indexOf(selected)) : card("No releases in this view.")) +
+      projectCuts(p);
   }
   if (view === "Feedback")
     home.innerHTML =
@@ -372,6 +385,39 @@ function packetPreview(packet) {
   if (!["Image", "Carousel"].includes(packet.kind)) return "";
   return '<div class="imageproofs">' + packet.files.filter((f) => /\.(jpg|jpeg|png|webp)$/i.test(f.name)).map((f) => '<a href="' + esc(f.url) + '" target="_blank" rel="noopener"><img src="' + esc(f.url) + '" alt="' + esc(f.name) + '" loading="lazy"></a>').join("") + '</div>';
 }
+function releasePreview(x, index) {
+  const preview = packetPreview(x);
+  const extras = x.files.filter(f => /\.txt$/i.test(f.name) && !["post.txt","title.txt"].includes(f.name.toLowerCase()));
+  return '<section class="panel release-review"><div class="release-media">' +
+    (preview || (x.kind === "Video" ? '<p class="muted">Video attachment pending.</p>' : '')) +
+    '</div><div class="release-copy"><div class="flex"><strong>' + esc(x.platform + " · " + x.kind) +
+    '</strong>' + status(x.status) + '</div><h2>' + esc(x.title || x.platform) + '</h2>' +
+    (x.post ? '<div class="flex"><h3>Post copy</h3>' + btn("copy","Copy post","outline",index) +
+      '</div><div class="copy">' + esc(x.post) + '</div>' : '<p class="muted">Post copy pending.</p>') +
+    extras.map(f => '<details class="copyfile" data-file="' + esc(f.url) + '"><summary>' +
+      esc(f.name.replace(/\.txt$/i,"")) + '</summary><div class="copy" aria-live="polite"></div></details>').join("") +
+    '<details><summary>Release files</summary>' + fileList(x.files) + '</details>' +
+    Object.entries(x.release).map(([k,val]) => '<p><strong>' + esc(k.replace(/_/g," ")) + '</strong> ' + esc(val) + '</p>').join("") +
+    btn("review","Add feedback","soft",x.channel || x.platform) +
+    (x.channel ? "" : " " + btn("editstatus","Change status","outline",index)) + '</div></section>';
+}
+function projectCuts(p) {
+  const cuts = p.tree.Production.filter(f => /\.(mp4|webm)$/i.test(f.name));
+  return cuts.length ? '<details class="panel cut-list"><summary>Project cuts (' + cuts.length +
+    ')</summary>' + cuts.map(f => '<p><a href="' + esc(f.url) + '" target="_blank" rel="noopener">' +
+    esc(f.url === p.preview ? "Project master" : f.relative) + '</a></p>').join("") + '</details>' : "";
+}
+document.addEventListener("toggle", async e => {
+  const el = e.target;
+  if (!el.matches?.("details.copyfile[open]") || el.dataset.loaded) return;
+  const body = el.querySelector(".copy");
+  try {
+    const res = await fetch(el.dataset.file);
+    if (!res.ok) throw Error();
+    body.textContent = await res.text();
+    el.dataset.loaded = "true";
+  } catch { body.textContent = "Could not read this file. Open Release files to retry."; }
+}, true);
 async function showLibrary(target) {
   try {
     const projects = await Promise.all(state.projects.map(async ({id}) => {
@@ -526,18 +572,16 @@ document.addEventListener("click", async (e) => {
     if (a === "librarypacket") {
       const target = b.dataset.project;
       current = target;
+      packetId = v;
       view = "Platforms";
       filter = "";
       await load();
-      if (state.project?.id === target) {
-        const index = state.project.packets.findIndex((item) => item.id === v);
-        if (index >= 0) home.querySelector('[data-act="openpacket"][data-val="' + index + '"]')?.click();
-      }
       return;
     }
     if (a === "project") {
       if (view === "Content library") view = "Overview";
       current = v;
+      packetId = "";
       stageView = "";
       filter = "";
       document.body.classList.remove("menu");
@@ -629,42 +673,11 @@ document.addEventListener("click", async (e) => {
           '"></video>',
       );
     if (a === "openpacket") {
-      const x = p.packets[Number(v)];
-      modal(
-        x.platform + " · " + x.kind,
-        status(x.status) + packetPreview(x) +
-          (x.title ? '<h3 class="subhead">' + esc(x.title) + "</h3>" : "") +
-          (x.post
-            ? '<div class="flex subhead"><h3>Post copy</h3>' +
-              btn("copy", "Copy text", "outline", v) +
-              '</div><div class="copy">' +
-              esc(x.post) +
-              "</div>"
-            : "") +
-          '<h3 class="subhead">Files</h3>' +
-          fileList(
-            x.files.filter((f) => !["post.txt", "title.txt"].includes(f.name)),
-          ) +
-          (Object.keys(x.release).length
-            ? '<h3 class="subhead">Release notes</h3>' +
-              Object.entries(x.release)
-                .map(
-                  ([k, val]) =>
-                    '<div class="note"><strong>' +
-                    esc(k.replace(/_/g, " ")) +
-                    "</strong><p>" +
-                    esc(val) +
-                    "</p></div>",
-                )
-                .join("")
-            : "") +
-          '<div class="subhead">' +
-          btn("review", "Add feedback", "soft", x.channel || x.platform) +
-          (x.channel
-            ? ""
-            : " " + btn("editstatus", "Change status", "outline", v)) +
-          "</div>",
-      );
+      packetId = p.packets[Number(v)].id;
+      view = "Platforms";
+      render();
+      home.querySelector('.release-choice[aria-pressed="true"]')?.focus({preventScroll:true});
+      return;
     }
     if (a === "editstatus") {
       const x = p.packets[Number(v)];
@@ -733,7 +746,7 @@ dlg.addEventListener("close", () => {
 });
 $("#mobile").onclick = () => document.body.classList.toggle("menu");
 window.addEventListener("focus", () => {
-  if (state && !dlg.open) load().catch((err) => flash(err.message));
+  if (state && !dlg.open) load(true).catch((err) => flash(err.message));
 });
 load().catch((err) => {
   home.textContent = err.message;

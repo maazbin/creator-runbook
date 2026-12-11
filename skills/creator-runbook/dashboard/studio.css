@@ -858,6 +858,21 @@ details summary {
 .libpacket small { display: block; color: var(--muted); }
 .missing { color: var(--muted); }
 .assetpreview { margin: 14px 0; }
+.release-choice { padding: 9px 14px; margin: 0 5px 7px 0; border: 1px solid var(--line); border-radius: 24px; background: var(--paper); }
+.release-choice[aria-pressed="true"] { background: #322649; color: white; }
+.release-review { display: grid; grid-template-columns: minmax(200px, .85fr) minmax(0, 1.4fr); gap: 24px; padding: 20px; margin: 10px 0 16px; align-items: start; }
+.release-review:has(.release-media:empty) { display: block; }
+.release-review .assetpreview { margin: 0 0 8px; }
+.release-review .assetpreview video { max-height: 65vh; }
+.release-copy h2 { margin: 14px 0; overflow-wrap: anywhere; }
+.release-copy .copy { margin: 8px 0; }
+.release-media .imageproofs { flex-direction: column; }
+.release-media .imageproofs img { max-width: 100%; max-height: 52vh; }
+.cut-list { padding: 3px 18px; }
+@media(max-width: 720px) {
+  .release-review { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 14px; }
+  .release-review .assetpreview video { max-height: 48vh; }
+}
 .assetpreview video { display: block; max-height: 45vh; width: 100%; background: #16171b; border-radius: 9px; }
 .imageproofs { display: flex; gap: 8px; overflow-x: auto; margin-top: 12px; }
 .imageproofs img { max-height: 220px; max-width: 200px; }

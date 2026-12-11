@@ -11,6 +11,10 @@ license: MIT
 
 # Creator Runbook
 
+For a reaction about an animated scene, let the audience see the action before interpreting it. Hold the original movement and sound through the payoff. Replay a specific detail that changes the reading. Add a second creator only when the comparison answers the question. Follow the creator's saved pacing, framing and wardrobe preferences when selecting every excerpt, panel and cover.
+
+For a dashboard delivery, open **Platforms** with the final packet selected. Check the actual media and post for each commissioned destination, including alternate cuts, localized captions, stills and thread replies. Register other delivered cuts in the project and use the [studio handoff](references/studio.md) for links between skills.
+
 **Explaining a real claim from a post, demo, or document?** Use the [evidence-short recipe and playable shot](references/evidence-short.md). It shows how to tie a spoken word to the original pixels, reveal a qualification, and carry a creator's framing and mix into a new topic.
 
 **Returning creator or reference-led film?** Resolve the [saved series and project](references/series.md) before writing the hook or choosing an avatar. Use the same private format for queue jobs and custom renders. Check the exported opening frame against it before delivery.
