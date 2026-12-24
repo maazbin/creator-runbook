@@ -26,6 +26,8 @@ For a reaction about an animated scene, let the audience see the action before i
 
 For a dashboard delivery, inspect **Overview → A/B choices** for each destination, then open **Platforms** with the final packet selected. Check the actual media and post, including alternate cuts, localized captions, stills and thread replies. Preserve an existing selection when refreshing a release. Apply a requested switch with **Use A** or **Use B**, or the [selection command](references/cover-tests.md#save-a-choice). Recheck the files and rebuild any requested archive from the current draft. Register other delivered cuts in the project and use the [studio handoff](references/studio.md) for links between skills.
 
+**Showing a technical experiment?** Follow the [recording and timed highlights workflow](references/experiment-cut.md) to keep the approved voice, mark details in real footage and check the result against the original.
+
 **Explaining a real claim from a post, demo, or document?** Use the [evidence-short recipe and playable shot](references/evidence-short.md). It shows how to tie a spoken word to the original pixels, reveal a qualification, and carry a creator's framing and mix into a new topic.
 
 **Returning creator or reference-led film?** Resolve the [saved series and project](references/series.md) before writing the hook or choosing an avatar. Use the same private format for queue jobs and custom renders. Check the exported opening frame against it before delivery.
