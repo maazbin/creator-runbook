@@ -15,6 +15,8 @@ These are craft decisions derived from source material. An editorial technique t
 
 ## Research a new subject
 
+For a topic search, use [social research](social-research.md) to find audience questions and separate platform activity from factual evidence.
+
 Start with one observable question. Locate the closest original record. Open it and record the paragraph, figure, demonstration step or tape time that supports the line. Check period, units and population. When accounts conflict, document the exact disagreement and test for a difference in dates, definitions or scope. Escalate to a second independent source when the outcome depends on a disputed claim. State what could change the conclusion.
 
 Example ledger: B1, Adobe’s [booklet types](https://helpx.adobe.com/indesign/desktop/print/print-booklets/booklet-types.html), “2-up Saddle Stitch” section. Supports folding printer spreads into reading order and the multiple-of-four page count; it does not document our specific handmade booklet. D1, our original 16-page layout: four sheets, outside faces indexed (16,1), (14,3), (12,5), (10,7). Inspect the generated layout or make a folded dummy. The example illustrations are ours. No Adobe screenshot is reproduced.

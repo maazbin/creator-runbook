@@ -6,11 +6,14 @@ description: >
   worked shot plans and headless production for agents with limited context.
   Select and test channel-specific formats, write ready-to-paste posts, and
   package text, images, documents, carousels or video. Prepare A/B thumbnails,
-  titles and opening lines and save the creator's choices in Studio.
+  titles and opening lines and save the creator's choices in Studio. Research
+  trending topics and compare creator posts on X and Instagram.
 license: MIT
 ---
 
 # Creator Runbook
+
+**Choosing a trending topic or studying what spreads?** Read the creator's series preferences, then use [social research](references/social-research.md) to compare posts on the requested platforms, check the underlying event and pitch an original angle. Distinguish current attention from historical examples.
 
 **For today's trending story or a returning technology creator**, resolve [series memory](references/series.md) first. Use the [suspense reaction](references/suspense-reaction.md) when the evidence supports a prediction and reveal, or the series selects it. Separate publication date from renewed interest. Put real evidence over the host immediately for a split-screen series, let one clue change the audience's guess, explain why, then show the result and its limits before giving the creator's decision. Save the actual cue times and run `python scripts/story_check.py PROJECT` on the finished suspense edit.
 
