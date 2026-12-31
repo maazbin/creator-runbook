@@ -41,6 +41,8 @@ For a short, choose a vertical YouTube Short by setting the YouTube aspect to 9:
 
 ## Check what the creator will receive
 
+Every delivery check requires a [mention and tag review](platform-review.md#required-mention-and-tag-review) per destination. A draft without relevant handles or tags still needs the reason in its private record. Include the selected profiles, public hashtags and separate keyword files in the handoff where applicable.
+
 For new or revised copy, use the [per-platform review](platform-review.md) and run `python scripts/delivery.py check PROJECT --policy`. Keep the dated evidence in the private desk. Open **Before posting** in Studio, then verify the title, post and tags copy independently without any of those notes.
 
 Create release/ID/platform.json with platform, kind and status (usually "In review"), post.txt and any required title.txt. Include one MP4 or WebM, Cover.jpg and Captions.srt per video unless configured otherwise. Use Alt text.txt for images or ordered carousel descriptions. Documents need a PDF. Use separate packets for different video cuts. Keep [A/B covers and titles](cover-tests.md) for the same cut together in one packet. Use release.json for private posting notes. Run `python scripts/delivery.py check PROJECT --policy --variants` for full releases.

@@ -1,5 +1,7 @@
 # A suspense-led technology reaction
 
+Use [presenter direction](reaction-direction.md) for each take. The audience can feel suspense while the host stays quiet. Choose a different structure if there is no genuine unknown.
+
 Use this recipe for an evidence-led vertical short where the viewer can make a prediction. Keep the host's series local. The [profile](../examples/suspense-reaction.json) is a starting point for a new creator. Preserve the choices already saved in an existing series. A current instruction wins.
 
 ## Find an observable mystery
@@ -27,7 +29,7 @@ A worked example. A writer hides the page. Ask what they wrote. Isolate the scra
 
 - Start at 1080 × 1920, 30 fps for a portrait series. For a half split, align the actual seam at 960 and remove any letterboxing in the supplied presenter. Check forehead, chin, eye line, gestures, caption position and the object of interest. Keep the natural mouth timing. If an off-camera pace was selected, apply that rate only once and retime every subtitle from the resulting audio.
 - Let the shot establish a place. Use one marker color to track a physical detail. Draw any highlight on the same camera transform as the real pixels. Give one label to a schematic or reconstruction. Cut when the evidence changes. Keep the original type in source magnifications.
-- Use a credited cinematic pulse beneath the voice. Shape it down around a source sound and just before the reveal. Leave the sound of an action intact. Trim dead air between thoughts with handles on both sides. Listen to the whole mix, especially the first consonant and the last breath.
+- Audition the action and voice on their own first. Add a credited pulse only if it helps the viewer anticipate this specific reveal. Leave the sound of an action intact. Preserve deliberate pauses and trim dead air with handles on both sides. Listen to the whole mix, especially the first consonant and the last breath.
 - Save the actual beat times and source URLs in review/story.json using the example below. Run `python scripts/story_check.py PROJECT` from the skill folder. Inspect the proof frames in review/story-frames, the playback in Studio and every caption with sound off. The check verifies timing and extracts frames. The agent must still judge whether the images prove the claim, the answer stays hidden and the speech is complete.
 - Use [release planning](release-plan.md) and [cover choices](cover-tests.md). For a timed mystery, choose two covers before the reveal. Keep outcomes separate from hypotheses. Record feedback about a new recurring preference in the private series only if the creator asks. Store one-off timing and exceptions in the project. Keep private media, IDs and authorization out of shared examples.
 

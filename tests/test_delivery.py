@@ -26,7 +26,7 @@ class ReleaseTests(unittest.TestCase):
         return studio.snapshot(self.db, self.root, self.key)["project"]
 
     def check(self):
-        return delivery.check(self.root, self.key, self.state()["packets"])
+        return delivery.check(self.root, self.key, self.state()["packets"], require_policy=False)
 
     def packet(self, key, kind="Text", post="A useful takeaway", status="In review"):
         folder = self.project / "release" / key
@@ -114,12 +114,13 @@ class ReleaseTests(unittest.TestCase):
         folder = self.packet("x", post="Would you trust @sample to send it?")
 
         def issues():
-            return delivery.check(self.root, self.key, self.state()["packets"], require_policy=True)
+            return delivery.check(self.root, self.key, self.state()["packets"])
 
         self.assertIn("x: missing private release.json policy review", issues())
         review = dict(checked="2026-12-15", source="https://example.com/rules",
                       rights="Original text", disclosure="No media", clearance="reviewed",
-                      discovery="Customer support", mentions={})
+                      discovery="Customer support", mentions={}, credit="Credit the author",
+                      tagging="none", tag_reason="Direct question to the author")
         path = folder / "release.json"
         path.write_text(json.dumps(dict(policy=review)))
         self.assertIn("x: verify @sample for this platform or credit by name", issues())
@@ -133,6 +134,52 @@ class ReleaseTests(unittest.TestCase):
         problems = issues()
         for msg in ("rights still pending", "date of the policy check", "guidance URL"):
             self.assertTrue(any(msg in x for x in problems))
+
+    def test_series_copy_exclusions_also_apply_to_unselected_opening(self):
+        delivery.plan(self.root, self.key, ["linkedin"])
+        folder = self.packet("linkedin", post="A new question")
+        (self.project / "brief/format.json").write_text(json.dumps(
+            {"overrides":{"public_copy":{"exclude_phrases":["studio details"]}}}))
+        pair = dict(field="hook", lead="A", note="Compare openings",
+                    A=dict(text="A new question"), B=dict(text="Studio  details"))
+        (folder / "release.json").write_text(json.dumps(dict(variants=pair)))
+        self.assertTrue(any("excluded by the saved series" in msg for msg in self.check()))
+        pair["B"]["text"] = "What changed?"
+        (folder / "release.json").write_text(json.dumps(dict(variants=pair)))
+        self.assertEqual(self.check(), [])
+
+    def test_review_matches_public_mentions_hashtags_and_separate_tags(self):
+        policy = dict(mentions={"@demo":"https://www.youtube.com/@demo"},
+                      credit="Demo channel", tagging="both", tag_reason="Channel topic and common spelling")
+        packet = dict(tags="demo, demonstration")
+        def errors(text):
+            return list(delivery.tagging_issues(packet, policy, text))
+        self.assertEqual(errors("By @demo. #Editing"), [])
+        self.assertTrue(errors("By @demo2 #Editing"))
+        self.assertTrue(errors("By @demo #Editing #editing"))
+        self.assertTrue(errors("By @demo"))
+        packet["tags"] = "#Demo"
+        self.assertTrue(errors("By @demo #Editing"))
+        packet["tags"] = ""
+        self.assertTrue(errors("By @demo #Editing"))
+        policy.update(mentions={}, credit="Original reporting", tagging="none", tag_reason="Private preview")
+        self.assertEqual(errors("A preview"), [])
+        for key in ("mentions", "credit", "tagging", "tag_reason"):
+            original = policy.pop(key)
+            self.assertTrue(errors("A preview"))
+            policy[key] = original
+
+    def test_alternate_opening_must_keep_credits_and_tag_choice(self):
+        folder = self.packet("x", post="By @demo #Editing\n\nMore context.")
+        policy = dict(checked="2026-12-15", source="https://example.com/rules", rights="Original",
+                      clearance="reviewed", disclosure="Text", discovery="Editing", credit="Author",
+                      mentions={"@demo":"https://x.com/demo"}, tagging="hashtags", tag_reason="Topic")
+        pair = dict(field="hook", lead="A", note="Compare the openings",
+                    A=dict(text="By @demo #Editing"), B=dict(text="Who made it?"))
+        (folder / "release.json").write_text(json.dumps(dict(policy=policy, variants=pair)))
+        issues = list(delivery.variant_issues(self.root, self.state()["packets"][0], require_policy=True))
+        self.assertTrue(any("B: missing credited profile" in s for s in issues))
+        self.assertTrue(any("B: check policy.tagging" in s for s in issues))
 
     def test_hook_choices_keep_the_selected_lead(self):
         delivery.plan(self.root, self.key, ["linkedin"])
@@ -171,6 +218,46 @@ class ReleaseTests(unittest.TestCase):
             (folder / "B.jpg").write_bytes(b"different")
             stream["duration"] = "5"
             self.assertEqual(check(), [])
+
+    def test_isolate_cover_or_copy_and_keep_plan_private(self):
+        folder = self.packet("youtube", "Video")
+        (folder / "variants").mkdir()
+        for path, data in [("variants/A.jpg", b"original"), ("variants/B.jpg", b"new"),
+                           ("Cover.jpg", b"original"), ("title.txt", b"How it works\r\n")]:
+            (folder / path).write_bytes(data)
+        plan = dict(hypothesis="Show the receipt", metric="Choices", denominator="All viewers",
+                    window="One preview", decision="Keep A on ties")
+        pair = dict(field="title", lead="A", note="Preview", compare="cover", plan=plan,
+                    A=dict(text="How it works", image="variants/A.jpg", frame=1),
+                    B=dict(text="How it works", image="variants/B.jpg", frame=4))
+        def choose():
+            (folder / "release.json").write_text(json.dumps(dict(variants=pair)))
+            delivery.select_variant(self.root, self.key, "youtube", "B")
+
+        pair["B"]["text"] = "How it works?"
+        with self.assertRaisesRegex(ValueError, "same public line"):
+            choose()
+        pair["B"]["text"] = "How it works"
+        choose()
+        self.assertEqual((folder / "Cover.jpg").read_bytes(), b"new")
+        self.assertEqual((folder / "title.txt").read_bytes(), b"How it works\r\n")
+        delivery.select_variant(self.root, self.key, "youtube", "A")
+        pair.update(compare="copy")
+        pair["B"]["text"] = "Watch what changes"
+        with self.assertRaisesRegex(ValueError, "same cover"):
+            choose()
+        pair["B"]["image"] = "variants/A.jpg"
+        with self.assertRaisesRegex(ValueError, "same cover"):
+            choose()
+        pair["B"]["frame"] = 1
+        plan["window"] = " "
+        with self.assertRaisesRegex(ValueError, "plan.window"):
+            choose()
+        plan["window"] = "One preview"
+        choose()
+        self.assertEqual((folder / "Cover.jpg").read_bytes(), b"original")
+        self.assertEqual((folder / "title.txt").read_text().strip(), "Watch what changes")
+        self.assertEqual(self.state()["packets"][0]["release"]["variants"]["plan"], plan)
 
     def test_select_cover_and_title_together_without_touching_other_files(self):
         folder = self.packet("youtube", "Video")

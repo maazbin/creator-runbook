@@ -21,6 +21,8 @@ For another destination, inspect its current composer or official help before pr
 
 ## Choose hashtags and credit creators
 
+Complete the [required mention and tag review](platform-review.md#required-mention-and-tag-review) for each packet. Use the series’ public copy preferences for every revision and check both opening options before delivery.
+
 Before writing each destination’s copy, look up the topic in the audience’s language. Use native search suggestions, relevant recent posts or current platform guidance. Choose the few terms that accurately describe what viewers will see or learn. Put hashtags in the paste-ready copy when they help readers find the subject. If the composer has a separate topic field, supply its entries in the upload packet.
 
 For each @mention, verify the account on the destination using the original post, an official profile or a link from the creator’s own site. A matching username across platforms is insufficient evidence of identity. If verification is inconclusive, credit the creator by name and link the original work. For example, a filmmaker’s X post can establish their handle for an X credit reply. On LinkedIn, the same footage can be credited by name with the source link.
