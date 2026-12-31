@@ -73,6 +73,20 @@ class MediaTests(unittest.TestCase):
             film.render(FF,self.plan,self.root,out)
         self.assertEqual(out.read_bytes(),before)
 
+    @unittest.skipUnless(shutil.which("ffprobe"), "needs ffprobe")
+    def test_30fps_join_in_hash_directory(self):
+        self.plan["fps"] = 30
+        self.plan["scenes"].append(dict(self.scene, id="second"))
+        out = self.root / "take #2" / "joined.mp4"
+        film.validate(self.plan)
+        film.render(FF, self.plan, self.root, out)
+        stream = json.loads(subprocess.check_output([
+            "ffprobe", "-v", "error", "-select_streams", "v:0",
+            "-show_entries", "stream=avg_frame_rate,nb_frames", "-of", "json", str(out),
+        ]))["streams"][0]
+        self.assertEqual(stream["nb_frames"], "30")
+        self.assertEqual(stream["avg_frame_rate"], "30/1")
+
     def test_truncated_second_stream_fails_without_final(self):
         mismatched=self.root/"short-audio.mkv"
         subprocess.run([FF,"-loglevel","error","-i",str(self.src),"-af","atrim=end=0.2",

@@ -270,7 +270,9 @@ def render(ff, plan, root, target):
         folder = Path(tmp)
         playlist = []
         for i, scene in enumerate(plan["scenes"]):
-            segment = folder / f"shot-{i:05}.mkv"
+            # MOV keeps frame-accurate timestamps for H.264 alongside PCM audio.
+            # Matroska's millisecond rounding can turn 30 fps into 30.03 fps.
+            segment = folder / f"shot-{i:05}.mov"
             try:
                 render_scene(ff, root, plan, scene, segment)
             except ValueError as exc:
@@ -289,7 +291,7 @@ def render(ff, plan, root, target):
                 "-safe",
                 "1",
                 "-i",
-                str(listing),
+                listing.name,
                 "-map",
                 "0:v",
                 "-map",
@@ -302,8 +304,10 @@ def render(ff, plan, root, target):
                 "192k",
                 "-movflags",
                 "+faststart",
-                str(out),
-            ]
+                out.name,
+            ],
+            # Keep '#' in a sandbox directory out of FFmpeg's playlist URLs.
+            cwd=folder,
         )
         run(
             [
