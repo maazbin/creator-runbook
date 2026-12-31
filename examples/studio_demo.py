@@ -79,6 +79,12 @@ def install(desk):
         shutil.copyfile(assets / "roof.jpg", video / "variants/Cover-B.jpg")
         pair = dict(
             field="title", lead="A", suggested="A",
+            compare="package",
+            plan=dict(hypothesis="A leaves the landing open. More people may want to watch the attempt.",
+                      metric="First choice after seeing both options in alternating order",
+                      denominator="All ten invited viewers, including undecided responses",
+                      window="One private preview before release",
+                      decision="Use the preferred pair if seven agree. Otherwise keep the editorial lead."),
             note="A leaves the landing a mystery. Ask which frame makes viewers want to see the next shot.",
             A=dict(text=packets[0][3], image="variants/Cover-A.jpg", frame=4.2,
                    alt="A paper plane dives past the lit train door."),

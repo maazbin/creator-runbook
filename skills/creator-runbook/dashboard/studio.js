@@ -407,7 +407,8 @@ function postingNotes(info) {
     '<p><strong>' + esc(key.replace(/_/g," ")) + '</strong> ' + esc(val) + '</p>').join("");
   if (!policy || typeof policy !== "object") return extra;
   const fields = [["Disclosure", policy.disclosure], ["Rights", policy.rights],
-    ["Mentions", policy.credit], ["Discovery", policy.discovery]];
+    ["Mentions", policy.credit || "Profile review needed"],
+    ["Tags", policy.tag_reason || "Tag review needed"], ["Discovery", policy.discovery]];
   const sources = [reviewLink("Platform guidance", policy.source),
     ...Object.entries(policy.mentions || {}).map(([name,url]) => reviewLink(name, url))];
   return '<details class="posting-notes"><summary>Before posting' +
@@ -449,6 +450,15 @@ function variantPanel(packet, index) {
   if (!["A","B"].every(key => typeof pair[key]?.text === "string" && pair[key].text.trim()))
     return '<p class="muted">A/B options incomplete. Check release.json.</p>';
   const title = pair.field === "title";
+  const mode = pair.compare ?? (packet.kind === "Video" ? "package" : "copy");
+  const copyName = title ? "Title" : "Opening line";
+  const label = mode === "cover" ? "Cover only" : mode === "copy" ? copyName + " only" :
+    copyName + " and cover together";
+  const plan = pair.plan;
+  const comparison = plan ? '<details class="posting-notes"><summary>How to compare</summary>' +
+    ["hypothesis","metric","denominator","window","decision"].map(k =>
+      '<p><strong>' + k[0].toUpperCase() + k.slice(1) + '</strong> ' +
+      esc(plan[k] || "Missing") + '</p>').join("") + '</details>' : "";
   const editable = state.canSelectVariants && !packet.channel && packet.status !== "Published";
   const cards = ["A","B"].map(key => {
     const v = pair[key];
@@ -457,7 +467,7 @@ function variantPanel(packet, index) {
     const frame = Number.isFinite(v.frame) ? btn("abframe","Frame " + v.frame + "s","outline",index+"-"+key) : "";
     const active = pair.lead === key;
     return '<article class="ab-option' + (active ? ' ab-active' : '') + '"><div class="ab-label">' + key +
-      (active ? '<span>Selected</span>' : '') + '</div>' +
+      (active ? '<span>Local choice</span>' : '') + '</div>' +
       (src ? '<a class="ab-image" href="' + src + '" target="_blank" rel="noopener"><img src="' +
         src + '" alt="' + esc(v.alt || key + " cover") + '"></a>' : '') +
       '<p>' + esc(v.text) + '</p><div class="ab-tools">' +
@@ -466,11 +476,12 @@ function variantPanel(packet, index) {
       (src ? '<a href="' + src + '" download="' + esc(img.name) + '">Save cover ' + key + '</a>' : '') +
       frame + '</div></article>';
   }).join("");
-  return '<section class="ab-panel"><h3>' + (title ? 'Covers and titles' :
-    packet.kind === "Video" ? 'Covers and opening lines' : 'Opening lines') +
+  return '<section class="ab-panel"><h3>' + label +
     ' · ' + esc(packet.platform) + '</h3><div class="ab-options">' + cards +
     '</div><p class="muted"><strong>Suggested ' + esc(pair.suggested || pair.lead) + '</strong> · ' +
-    esc(pair.note) + '</p>' + (editable ? '' : '<small>Read only · ' +
+    esc(pair.note) + '</p>' + comparison +
+    '<p class="muted">Selecting a draft here leaves the platform unchanged. Verify uploads and tests separately.</p>' +
+    (editable ? '' : '<small>Read only · ' +
       (!state.canSelectVariants ? 'Restart Studio to enable saving' :
         packet.channel ? 'Linked delivery' : 'Published') + '</small>') + '</section>';
 }
@@ -810,7 +821,8 @@ document.addEventListener("click", async (e) => {
         "Research the platform and topic, then prepare two distinct " +
         (packet.kind === "Video" ? "covers with frame times and " : "") +
         (packet.title ? "titles" : "opening lines") + ". Save both in Studio, explain the suggested lead, " +
-        "verify both previews and check the packet. Keep it private.");
+        "set variants.compare and include a private variants.plan with hypothesis, metric, denominator, " +
+        "window and decision rule. Verify both previews and check the packet. Keep it private.");
       return flash("Brief copied for your coding agent");
     }
     if (a === "abselect") {

@@ -10,6 +10,15 @@ Use this for every account and format, including standalone text. The links belo
 4. Research discovery terms separately per topic and destination. Prefer a few relevant terms in natural language. Check native examples, search or official guidance and record dated URLs and rationale privately. Do not claim measured reach without data. Never add a trending name that has no role in the story.
 5. Mention a source when readers benefit from finding the original work. Verify each account against the original post, the destination's page or its owner's official directory. Confirm in the native picker where required. Otherwise use a name plus the original URL. Avoid handle lists, punctuation attached to handles and inferred cross-platform identities.
 
+## Required mention and tag review
+
+Every planned packet, including a text post or revision, needs both decisions in `release.json` under `policy`. The normal delivery check requires them.
+
+1. Credit the subject and source where they help viewers find the work. Verify each handle on that destination. Save the handle and HTTPS profile or original post in `mentions`. Explain the credit and any composer selection in `credit`. With no reliable match, use a plain name and source link where applicable, save `mentions` as `{}` and explain why. Never assume pasted text resolves a native mention.
+2. Select a few relevant hashtags for the caption when useful. Put dedicated upload keywords in `Tags.txt` as comma-separated plain terms. For YouTube, choose useful spellings or aliases for [Studio tags](https://support.google.com/youtube/answer/146402) separately from [public hashtags](https://support.google.com/youtube/answer/6390658). Keep Bilibili topic tags entirely in its separate field.
+3. Set `tagging` to `hashtags`, `field`, `both` or `none`. Write a short `tag_reason` explaining the choice, including any omission. Keep profiles and hashtags in the shared body when changing hooks. Check both versions against character limits and verify Copy post and Copy tags separately in Studio.
+4. Respect saved series preferences. Omit optional presenter boilerplate. Use native disclosures where required. If a required public statement conflicts with the brief, hold the release for review. Never claim that a local review applied a platform label or notified a profile.
+
 ## Rules to check by surface
 
 Separate platform requirements from editorial preferences. Check the current composer for limits, account features, territories, language, links, native accessibility controls, topic fields and labels. A public caption alone may not meet a required upload declaration.
@@ -41,7 +50,9 @@ Merge a surface and policy object into each packet's release.json. Replace all e
     "rights": "Confirm permission for the excerpt before upload.",
     "discovery": "Customer support names the audience. No reach estimate.",
     "credit": "Select the original channel in the composer.",
-    "mentions": {"@OpenAI": "https://help.openai.com/en/articles/11725090-verifying-communications-from-openai"}
+    "mentions": {"@OpenAI": "https://www.youtube.com/@OpenAI"},
+    "tagging": "hashtags",
+    "tag_reason": "Use #CustomerSupport in the description for the refund example."
   }
 }
 ```

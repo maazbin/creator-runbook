@@ -6,15 +6,24 @@ description: >
   worked shot plans and headless production for agents with limited context.
   Select and test channel-specific formats, write ready-to-paste posts, and
   package text, images, documents, carousels or video. Prepare A/B thumbnails,
-  titles and opening lines and save the creator's choices in Studio.
+  titles and opening lines and save the creator's choices in Studio. Review
+  transitions, sound and presenter delivery against an approved creator style.
 license: MIT
 ---
 
 # Creator Runbook
 
+**When someone asks for a short, start from their idea or their last good cut.** Run the [coherence pass](references/coherence.md) as part of the edit. Resolve the project and its feedback yourself. Find the human decision, put the proof where the viewer needs it and direct picture, voice, expression, type, score and effects together. Preview the hardest transitions with `scripts/review_joins.py` on a mixed master. Listen, watch muted, then play the full export. Keep what the creator liked and record exceptions. A request for ideas, a script or a packaging change keeps its original scope.
+
+**Separate making options, uploading them and running a comparison.** Follow the [release handoff](references/cover-tests.md#verify-the-handoff). Make both choices usable, identify what changes and record how to judge it. If the creator requests only an upload, verify the saved fields separately. Leave experiments and performance analysis for a request that includes them.
+
+**For a hosted reaction or a request for viral X topics**, follow [topic verification and presenter direction](references/reaction-direction.md) first. Separate posts published today from older ones gaining attention today. Show the evidence for momentum. When the creator wants topics first, stop at the pitches. Check the actual source and plan the host's response to each beat before generating any presenter takes. The series keeps the same face and voice. The story determines emotion, pace and sound.
+
+**Review profile mentions and tags for every release and revision.** Apply the [required checks](references/platform-review.md#required-mention-and-tag-review) to each destination. Include relevant verified profiles and useful tags in the public fields. Record sources, native picker steps and reasons for omission privately. Preserve credits across both A/B choices. Keep optional presenter and voice production notes out of public copy. Check required upload settings privately and flag any conflict with mandatory public wording before release.
+
 **For today's trending story or a returning technology creator**, resolve [series memory](references/series.md) first. Use the [suspense reaction](references/suspense-reaction.md) when the evidence supports a prediction and reveal, or the series selects it. Separate publication date from renewed interest. Put real evidence over the host immediately for a split-screen series, let one clue change the audience's guess, explain why, then show the result and its limits before giving the creator's decision. Save the actual cue times and run `python scripts/story_check.py PROJECT` on the finished suspense edit.
 
-**Include [A/B covers and titles](references/cover-tests.md) with every new video release.** Deliver two finished thumbnail images and two direct titles per cut. Adapt the pair to each destination. Use two opening lines for a caption or text post with no title field. Compare them in Studio, recommend a lead, and run `python scripts/delivery.py check PROJECT --policy --variants`. Keep an approved edit intact for a packaging change. Respect a narrower commission.
+**Include [A/B covers and titles](references/cover-tests.md) with every new video release.** Default to two finished thumbnails and two direct titles per cut. For a single-variable comparison, keep the other element identical. Adapt the pair to each destination. Use opening lines for a caption or text post with no title field. Compare them in Studio, recommend a lead, and run `python scripts/delivery.py check PROJECT --policy --variants`. Keep an approved edit intact for a packaging change. Respect a narrower commission.
 
 **Before writing a post or changing public copy**, follow the [platform policy and hook review](references/platform-review.md) for each destination. Recheck the current rules for that surface and topic. Lead with a concrete question, decision or consequence the viewer cares about. Keep the production process, targeting, posting instructions and checks private. Credit actual sources, verify every tagged account on that platform and retain required disclosures. Run `python scripts/delivery.py check PROJECT --policy` for planned releases with new copy. Resolve or report outstanding rights and upload steps. A file check cannot clear a post.
 

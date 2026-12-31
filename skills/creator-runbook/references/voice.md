@@ -1,6 +1,8 @@
 # Voice
 
-A spoken line is a performance. The feeling changes when the film turns. Write that change so the engine can play it, render the turn first, and listen before you render the rest.
+For a returning host, use the [beat directions](reaction-direction.md) for face, speech and movement together. Start at the recorded speed. Keep thinking time, breaths and intentional silence. Verify a change of thought on the rendered take before repeating the setup across the cut.
+
+A steady conversational read can carry the entire film. If a line needs a change of tone, direct that moment and listen to it in context. A visual turn can land on silence or the same voice.
 
 System.Speech, macOS `say`, and eSpeak do not perform. Do not use them. The helper's voiced mode does not invent a take. Render the contact take below and supply that wav as the scene's audio. `edge-tts` writes MPEG and does not read a line on stdin, so do not point `CREATOR_TTS_COMMAND` at it. That variable is only for an argv that already writes 16-bit PCM WAV, as [production](production.md) describes. A line with its own rate and pitch is a file. The helper has no field for the pace row.
 

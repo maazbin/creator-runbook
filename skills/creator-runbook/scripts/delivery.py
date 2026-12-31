@@ -205,6 +205,32 @@ def evidence_url(value):
         return False
 
 
+def tagging_issues(packet, policy, plain):
+    """Compare each public version with the editor's private tagging decision."""
+    if not isinstance(policy.get("credit"), str) or not policy["credit"].strip():
+        yield "record who to mention or why plain credit is appropriate"
+    mentions = policy.get("mentions")
+    if not isinstance(mentions, dict):
+        yield "record verified mentions or an empty mentions object"
+    else:
+        for handle, url in mentions.items():
+            if not re.fullmatch(r"@[\w.-]+", handle) or not evidence_url(url):
+                yield f"check profile evidence for {handle}"
+            elif not re.search(r"(?<!\w)" + re.escape(handle) + r"(?![\w-]|\.\w)", plain):
+                yield f"missing credited profile {handle} in public copy"
+    hashtags = re.findall(r"(?<!\w)#\w+", plain)
+    tags = packet.get("tags", "").strip()
+    if tags and any(not t.strip() or "#" in t or "@" in t for t in tags.split(",")):
+        yield "use plain comma-separated keywords in Tags.txt"
+    if len(set(t.casefold() for t in hashtags)) != len(hashtags):
+        yield "remove repeated hashtags"
+    expected = ("both" if hashtags else "field") if tags else ("hashtags" if hashtags else "none")
+    if policy.get("tagging") != expected:
+        yield f"check policy.tagging against public hashtags and Tags.txt (found {expected})"
+    if not isinstance(policy.get("tag_reason"), str) or not policy["tag_reason"].strip():
+        yield "explain the tag choice or omission in policy.tag_reason"
+
+
 def public_copy_issues(packet, require_policy=False):
     """Check observable copy mistakes and review records, never certify clearance."""
     post = packet["post"].strip()
@@ -244,7 +270,9 @@ def public_copy_issues(packet, require_policy=False):
         yield "rights still pending for this status"
     mentions = policy.get("mentions", {})
     # Strip URLs so profile paths and e-mail addresses are not treated as tags.
-    plain = re.sub(r"https?://\S+", "", public)
+    plain = re.sub(r"https?://\S+", "", public, flags=re.I)
+    if require_policy:
+        yield from tagging_issues(packet, policy, plain)
     for handle in sorted(set(re.findall(r"(?<![\w@])@[\w.-]+", plain))):
         handle = handle.rstrip(".-")
         if not isinstance(mentions, dict) or not evidence_url(mentions.get(handle)):
@@ -262,6 +290,16 @@ def variant_issues(root, packet, required=False, require_policy=False, probe_med
         yield "choose a lead and explain how to compare the options"
     if pair.get("suggested", pair.get("lead")) not in ("A", "B"):
         yield "choose A or B for the editorial suggestion"
+    video_packet = packet["kind"] == "Video"
+    mode = pair.get("compare", "package" if video_packet else "copy")
+    if mode not in (("package", "cover", "copy") if video_packet else ("copy",)):
+        yield "choose a comparison supported by this packet"
+        return
+    if "plan" in pair:
+        plan = pair["plan"]
+        for field in ("hypothesis", "metric", "denominator", "window", "decision"):
+            if not isinstance(plan, dict) or not isinstance(plan.get(field), str) or not plan[field].strip():
+                yield f"record variants.plan.{field} before comparing results"
     files = {f["relative"]: studio.inside(root, root / unquote(f["url"][7:]))
              for f in packet["files"] if f["bytes"]}
     lines, covers = set(), set()
@@ -275,7 +313,10 @@ def variant_issues(root, packet, required=False, require_policy=False, probe_med
         if not line or len(line.splitlines()) != 1:
             yield f"{key} needs one public line"
         normalized = re.sub(r"[^\w]", "", line.casefold())
-        if normalized in lines:
+        if mode == "cover" and key == "B" and isinstance(pair.get("A"), dict):
+            if line != str(pair["A"].get("text", "")).strip():
+                yield "cover-only choices must keep the same public line"
+        elif normalized in lines:
             yield "A and B need different lines"
         lines.add(normalized)
         title = pair["field"] == "title"
@@ -304,7 +345,10 @@ def variant_issues(root, packet, required=False, require_policy=False, probe_med
                           and p.stem.lower() == "cover" and p.suffix.lower() in IMAGES]
                 if len(active) > 1 or (active and hashlib.sha256(active[0].read_bytes()).digest() != content):
                     yield "packet cover does not match the selected option"
-            if content in covers:
+            if mode == "copy" and key == "B" and covers:
+                if content not in covers or choice.get("frame") != pair["A"].get("frame"):
+                    yield "copy-only choices must keep the same cover and frame"
+            elif content in covers:
                 yield "identical A/B covers"
             covers.add(content)
             if not probe_media:
@@ -377,11 +421,11 @@ def select_variant(root, project, ident, choice, expected=None):
     def encode(obj):
         return (json.dumps(obj, indent=2, ensure_ascii=False) + "\n").encode()
 
-    if pair["field"] == "title":
+    if pair.get("compare") != "cover" and pair["field"] == "title":
         meta["title"] = line
         changes[folder / "title.txt"] = (line + "\n").encode()
         changes[folder / "platform.json"] = encode(meta)
-    else:
+    elif pair.get("compare") != "cover":
         path = folder / "post.txt"
         raw = path.read_bytes().decode("utf-8")
         match = re.match(r"^(\ufeff?\s*)([^\r\n]+)", raw)
@@ -396,18 +440,24 @@ def select_variant(root, project, ident, choice, expected=None):
                 source.suffix.lower().replace(".jpeg", ".jpg") or
                 any(studio.inside(folder, folder / pair[k]["image"]) == target for k in ("A", "B"))):
             raise ValueError("Keep both options separate from the active cover and use the same format.")
-        changes[target] = source.read_bytes()
+        # A copy-only change must leave the already verified cover in place.
+        if pair.get("compare") != "copy" or not covers:
+            changes[target] = source.read_bytes()
     pair.setdefault("suggested", pair["lead"])
     pair["lead"] = choice
     changes[folder / "release.json"] = encode(info)
     replace_files(folder, changes)
 
 
-def check(root, project, packets, require_policy=False, require_variants=False):
+def check(root, project, packets, require_policy=True, require_variants=False):
     path = saved(root, project)
     if not path.exists():
         return ["Missing plan. Run plan first."]
     by_id = {p["id"]: p for p in packets}
+    preferences = series.resolve(root, project)["format"].get("public_copy", {})
+    excluded = preferences.get("exclude_phrases", []) if isinstance(preferences, dict) else []
+    if not isinstance(excluded, list) or not all(isinstance(s, str) and s.strip() for s in excluded):
+        return ["Expected a list of phrases in public_copy.exclude_phrases"]
     copy = {}
     problems = []
     for spec in read_plan(path):
@@ -419,6 +469,14 @@ def check(root, project, packets, require_policy=False, require_variants=False):
         problems += [f"{key}: {issue}" for issue in inspect_packet(root, spec, p)]
         problems += [f"{key}: {issue}" for issue in public_copy_issues(p, require_policy)]
         problems += [f"{key}: {issue}" for issue in variant_issues(root, p, require_variants, require_policy)]
+        if excluded:
+            fields = [p["title"], p["post"], p.get("tags", "")]
+            pair = p["release"].get("variants")
+            if isinstance(pair, dict):
+                fields.extend(str(pair[k].get("text", "")) for k in ("A", "B") if isinstance(pair.get(k), dict))
+            public = " ".join(" ".join(fields).casefold().split())
+            if any(" ".join(s.casefold().split()) in public for s in excluded):
+                problems.append(f"{key}: public copy includes wording excluded by the saved series")
         body = re.sub(r"(?<!\w)[@#]\S+|https?://\S+", "", p["post"])
         body = " ".join(body.casefold().split())
         if body:
@@ -438,7 +496,7 @@ def main():
     parser.add_argument("--packet", help="Local release ID for select")
     parser.add_argument("--choice", choices=("A", "B"), help="Apply an existing A/B option")
     parser.add_argument("--only", nargs="+", help="Explicit destinations for a NEW plan")
-    parser.add_argument("--policy", action="store_true", help="Require dated platform reviews for every packet")
+    parser.add_argument("--policy", action="store_true", help="Accepted for compatibility. All checks require platform, mention and tag reviews.")
     parser.add_argument("--variants", action="store_true", help="Require A/B choices for each planned packet")
     args = parser.parse_args()
     root = args.desk.resolve()
@@ -460,7 +518,7 @@ def main():
             parser.error("check always uses the saved project plan")
         with closing(channels.connect(root)) as db:
             packets = studio.snapshot(db, root, args.project)["project"]["packets"]
-        issues = check(root, args.project, packets, require_policy=args.policy, require_variants=args.variants)
+        issues = check(root, args.project, packets, require_policy=True, require_variants=args.variants)
         print("\n".join(issues) or "Packet checks passed. Review playback and copy before posting.")
         for p in packets:
             review = p["release"].get("policy")
