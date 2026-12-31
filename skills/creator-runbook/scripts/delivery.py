@@ -440,7 +440,9 @@ def select_variant(root, project, ident, choice, expected=None):
                 source.suffix.lower().replace(".jpeg", ".jpg") or
                 any(studio.inside(folder, folder / pair[k]["image"]) == target for k in ("A", "B"))):
             raise ValueError("Keep both options separate from the active cover and use the same format.")
-        changes[target] = source.read_bytes()
+        # A copy-only change must leave the already verified cover in place.
+        if pair.get("compare") != "copy" or not covers:
+            changes[target] = source.read_bytes()
     pair.setdefault("suggested", pair["lead"])
     pair["lead"] = choice
     changes[folder / "release.json"] = encode(info)

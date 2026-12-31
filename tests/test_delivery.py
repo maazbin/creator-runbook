@@ -254,7 +254,9 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "plan.window"):
             choose()
         plan["window"] = "One preview"
-        choose()
+        with patch.object(delivery, "replace_files", wraps=delivery.replace_files) as replace:
+            choose()
+        self.assertNotIn(folder / "Cover.jpg", replace.call_args.args[1])
         self.assertEqual((folder / "Cover.jpg").read_bytes(), b"original")
         self.assertEqual((folder / "title.txt").read_text().strip(), "Watch what changes")
         self.assertEqual(self.state()["packets"][0]["release"]["variants"]["plan"], plan)
